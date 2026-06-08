@@ -1,0 +1,54 @@
+---
+import ArrowIcon from "./ArrowIcon.astro";
+interface Unit {
+	label: string;
+	color: string;
+	path: string;
+}
+
+interface Props {
+	org: Unit[];
+}
+
+const { org } = Astro.props;
+---
+
+<div class="grid w-full grid-cols-2 lg:grid-cols-7">
+	{
+		org.map(({ label, color, path }, index) => (
+			<a
+				href={path}
+				class:list={[
+					"flex",
+					{
+						"col-span-2 lg:col-span-1": index === 0,
+						"col-span-1": index !== 0,
+					},
+				]}
+			>
+				<div
+					class="org-item flex h-full w-full items-center justify-center p-4 text-lg"
+					style={`--color: ${color}; color: ${color}; background-color: white;`}
+				>
+					<p>{label}</p>
+					<div class="ml-2">
+						<ArrowIcon color={color} />
+					</div>
+				</div>
+			</a>
+		))
+	}
+</div>
+
+<style>
+	.org-item {
+		--color: transparent;
+		transition:
+			background-color 0.3s,
+			color 0.3s;
+	}
+	.org-item:hover {
+		background-color: var(--color) !important;
+		color: white !important;
+	}
+</style>

@@ -1,0 +1,101 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import Calendar from "../shared/ui/Calendar.astro";
+import EventInfo from "../shared/ui/EventInfo.astro";
+import FormLink from "../shared/ui/FormLink.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+
+const events = [
+	{ date: 8, month: 4, label: "Orientation" },
+	{ date: 10, month: 4, label: "Spring Fest" },
+	{ date: 11, month: 4, label: "Spring Fest" },
+	{ date: 15, month: 4, label: "Taster Day" },
+	{ date: 17, month: 4, label: "Taster Day" },
+	{ date: 22, month: 4, label: "Taster Day" },
+	{ date: 24, month: 4, label: "Cadet Mixer" },
+	{ date: 26, month: 4, label: "Apply by" },
+	{ date: 8, month: 5, label: "Enroll Day" },
+];
+---
+
+<DefaultLayout path="/events">
+	<SmallHero title="Calendar" department="other" />
+	<div
+		class="flex flex-col gap-8 py-12 md:h-screen md:flex-row md:overflow-hidden"
+	>
+		<Calendar year={2025} month={4} events={events} />
+		<div class="w-full overflow-y-auto px-12 md:h-[90vh] md:w-1/2 md:pl-0">
+			<!-- event info components go here -->
+			<EventInfo title="Stargazers Social">
+				An event for first-year cadets.<br />
+				In small teams you'll enjoy a dessert buffet, casual mingling and a quiz contest.
+				(Great prizes!)<br />
+				Many first-years take part every year!<br />
+				※This is an official Academy event we've been asked to plan and run. We never
+				pressure anyone to join!<br />
+				※To cancel, please reach out
+				<a class="text-primary underline" href="/contact">here</a>. There's no
+				cancellation fee.<br /><br />
+				Date: Tue, Mar 31<br />
+				Place: Swallow Terrace, West Hall 5
+				<div class="flex justify-center">
+					<FormLink
+						href="https://example.com"
+						label="Sign up here"
+						comingSoon={true}
+					/>
+				</div>
+			</EventInfo>
+			<EventInfo title="Academy Orientation">
+				We'll give first-years a full introduction to Orbit Academy! What kind
+				of crew are we? What do we do? We'll answer all of it!<br /><br />
+				Date: Wed, Apr 8<br />
+				Place: Main Campus
+				<div class="flex justify-center">
+					<FormLink
+						href="https://example.com"
+						label="Sign up here"
+						comingSoon={true}
+					/>
+				</div>
+			</EventInfo>
+			<EventInfo title="Crew Paradise">
+				On day two of Spring Fest, we're handing out our "What's Orbit?" booklet
+				at the crew booth! No sign-up form needed — drop by anytime!<br /><br />
+				Date: Sat, Apr 11<br />
+				Place: Taki Plaza
+			</EventInfo>
+			<EventInfo title="Taster Day">
+				We normally work across six different Divisions. On Taster Day you can
+				pick a Division you're curious about and try its activities! A chance to
+				see what each crew really does and feel the vibe!<br /><br />
+				Dates:<br />
+				Session 1　Wed, Apr 15　15:20–17:00<br />
+				Session 2　Fri, Apr 17　17:30–19:10<br />
+				Session 3　Wed, Apr 22　15:20–17:00<br />
+				Place:
+				<div class="flex justify-center">
+					<FormLink
+						href="https://example.com"
+						label="Sign up here"
+						comingSoon={true}
+					/>
+				</div>
+			</EventInfo>
+			<EventInfo title="Cadet Mixer">
+				Get to know other first-years and Academy seniors through quizzes and
+				games! Curious about Orbit, or just want to chat with cadets and
+				seniors? All welcome!<br /><br />
+				Date: Fri, Apr 24　17:45–19:45<br />
+				Place: Taki Plaza, Level B2
+				<div class="flex justify-center">
+					<FormLink
+						href="https://example.com"
+						label="Sign up here"
+						comingSoon={true}
+					/>
+				</div>
+			</EventInfo>
+		</div>
+	</div>
+</DefaultLayout>

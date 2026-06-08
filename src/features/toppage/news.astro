@@ -1,0 +1,39 @@
+---
+interface News {
+	date: string;
+	title: string;
+	url: string;
+}
+
+interface Props {
+	news: News[];
+}
+
+const { news } = Astro.props;
+---
+
+<section class="h-fit w-full">
+	<div class="relative flex items-center justify-center">
+		<hr class="bg-primary my-8 h-px w-full border-none md:h-0.5" />
+		<span
+			class="text-primary absolute mb-0.5 bg-white px-4 text-2xl tracking-widest md:text-3xl"
+			>News</span
+		>
+	</div>
+
+	{
+		news.map((item) => (
+			<a
+				href={item.url}
+				class="hover:bg-textgray-50 flex w-full items-center px-4"
+			>
+				<span class="text-primary w-20 shrink-0">{item.date}</span>
+				<span class="text-textgray shrink truncate text-nowrap">
+					{item.title}
+				</span>
+			</a>
+		))
+	}
+
+	<hr class="bg-primary mt-8 h-px w-full border-none md:h-0.5" />
+</section>

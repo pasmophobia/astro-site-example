@@ -1,0 +1,56 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import FaqBox from "../shared/ui/FaqBox.astro";
+---
+
+<DefaultLayout path="/faq">
+	<SmallHero title="FAQ" department="other" />
+	<MainContainer>
+		<div class="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+			<FaqBox title="When do you meet?">
+				We meet every Wednesday and Friday. It varies a little by Division and
+				season, but Wednesdays start around 14:00 and Fridays around 18:00.
+			</FaqBox>
+			<FaqBox title="How many cadets are there?">
+				Around 230 cadets across the second and third years. We're one of the
+				larger crews on campus.
+			</FaqBox>
+			<FaqBox title="Can I have a part-time job?">
+				Absolutely. Some Divisions ask you to ease off right before Launch Day,
+				but otherwise it's easy to balance. Most cadets work part-time alongside
+				the Academy.
+			</FaqBox>
+			<FaqBox title="Can I be in another club too?">
+				Depending on your job and other plans, it usually works out fine. Plenty
+				of cadets are in other clubs at the same time.
+			</FaqBox>
+			<FaqBox title="What does it cost?">
+				This year's enrollment fee is $40, which includes the crew jacket you'll
+				wear on Launch Day. After enrolling, there's an annual fee (this year
+				$40) paid around the start of the new year (March). Some Divisions also
+				cover part of the Adobe software cost.
+			</FaqBox>
+			<FaqBox title="Are there past exam papers?">
+				With so many cadets, past exam papers gather easily. There's a big
+				archive that seniors have passed down.
+			</FaqBox>
+			<FaqBox title="Can non-first-years join?">
+				The work follows the first-year track, but you can absolutely join with
+				no problem.
+			</FaqBox>
+			<FaqBox title="Do you connect with other academies?">
+				Yes. There's a year-round exchange, the "Inter-Academy Mission Council",
+				and we lend each other extra crew on launch days.
+			</FaqBox>
+
+			<!-- <FaqBox title="When do you meet?">
+        Flight Software mostly meets on Fridays!!!
+    </FaqBox>
+        <FaqBox title="When do you meet?">
+        Flight Software mostly meets on Fridays!!!
+    </FaqBox> -->
+		</div>
+	</MainContainer>
+</DefaultLayout>

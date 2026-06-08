@@ -1,0 +1,31 @@
+---
+import Breadcrumbs from "../shared/ui/Breadcrumbs.astro";
+import DepLinks from "../shared/ui/DepLinks.astro";
+import DivLinks from "../shared/ui/DivLinks.astro";
+import DefaultLayout from "./DefaultLayout.astro";
+import MainContainer from "./MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import {
+	divisions,
+	type DivisionKey,
+} from "../features/dep-and-div/Divisions.ts";
+
+interface Props {
+	department: DivisionKey;
+}
+
+const { department } = Astro.props;
+
+const path = divisions[department].path;
+const isDepPage = path.startsWith("/dep-and-div/dep");
+---
+
+<DefaultLayout path={path}>
+	<SmallHero department={department} title={divisions[department].title} />
+	<MainContainer>
+		<Breadcrumbs path={path} />
+		<slot />
+	</MainContainer>
+	<div class="bg-primary h-0.5 w-full md:hidden"></div>
+	{isDepPage ? <DepLinks /> : <DivLinks />}
+</DefaultLayout>

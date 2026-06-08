@@ -1,0 +1,49 @@
+---
+import { paths } from "../routes/paths.ts";
+import DepDivLinkCard from "./DepDivLinkCard.astro";
+
+const deps = [
+	{
+		label: "All Divisions & Teams",
+		color: "#4f7cff",
+		path: paths.children[0].path,
+	},
+	{
+		label: "Navigation",
+		color: "#ff0005dd",
+		path: paths.children[0].children[0].children[0].path,
+	},
+	{
+		label: "Communications",
+		color: "#ff5aa2dd",
+		path: paths.children[0].children[0].children[1].path,
+	},
+	{
+		label: "Mission Planning",
+		color: "#ffc300dd",
+		path: paths.children[0].children[0].children[2].path,
+	},
+	{
+		label: "Imaging & Data",
+		color: "#02b340dd",
+		path: paths.children[0].children[0].children[3].path,
+	},
+	{
+		label: "Outreach",
+		color: "#f08426dd",
+		path: paths.children[0].children[0].children[4].path,
+	},
+	{
+		label: "Flight Software",
+		color: "#00b9ffdd",
+		path: paths.children[0].children[0].children[5].path,
+	},
+	{
+		label: "Logistics",
+		color: "#7c3aeddd",
+		path: paths.children[0].children[0].children[6].path,
+	},
+];
+---
+
+<DepDivLinkCard org={deps} />

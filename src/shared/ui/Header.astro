@@ -1,0 +1,91 @@
+---
+import Image from "astro/components/Image.astro";
+import instagramLogo from "../../assets/instagram-logo.svg";
+import logo from "../../assets/j_transparent_black_logo.svg";
+import xLogo from "../../assets/x-logo.svg";
+import { getChain } from "../routes/chain.ts";
+import { paths } from "../routes/paths.ts";
+import type { AllPaths } from "../routes/types.ts";
+import Hamburger from "./Hamburger.astro";
+
+interface Props {
+	path: AllPaths;
+}
+
+const { path } = Astro.props;
+---
+
+<header
+	class="border-primary fixed top-0 left-0 z-50 flex h-16.5 w-full items-center justify-between border-b-2 bg-white pr-0 pl-2.5 lg:px-2.5"
+>
+	<!-- Left -->
+	<a class="flex items-center gap-3.75 text-nowrap" href={paths.path}>
+		<Image src={logo} alt="Academy logo" class="h-12.5 w-auto" />
+		<span class="text-textgray">
+			Orbit Space <span class="text-primary">Academy</span>
+			<br />
+			<span class="text-primary">Cadet</span> Portal
+		</span>
+	</a>
+
+	<!-- Desktop -->
+	<div class="hidden h-full items-center lg:flex lg:w-auto lg:gap-5">
+		<ul class="flex h-full flex-row gap-2.5">
+			{
+				paths.children.map((p) => {
+					const isSelected = getChain(path)[1] === p;
+					return (
+						<a
+							href={p.path}
+							class={`flex h-full items-center justify-center px-4 transition-all transition-discrete ${isSelected ? "bg-primary text-white" : "text-primary hover:bg-primary hover:text-white"}`}
+						>
+							<span class="underline">{p.label}</span>
+						</a>
+					);
+				})
+			}
+		</ul>
+		<div class="flex items-center gap-4.25">
+			<a href="https://x.com">
+				<Image src={xLogo} alt="X logo" class="h-5.5 w-auto" />
+			</a>
+			<a href="https://instagram.com">
+				<Image src={instagramLogo} alt="Instagram logo" class="h-5.5 w-auto" />
+			</a>
+		</div>
+	</div>
+
+	<!-- Right / hamburger -->
+	<Hamburger />
+
+	<!-- Mobile -->
+	<div
+		id="mobile-menu"
+		class="border-primary absolute top-16.5 left-0 hidden w-full flex-col border-b-2 bg-white break-all shadow-md contain-content lg:hidden"
+	>
+		<ul class="flex w-full flex-col items-center justify-center">
+			{
+				paths.children.map((p) => {
+					const isSelected = getChain(path)[1] === p;
+					return (
+						<a
+							href={p.path}
+							class={`flex h-16.5 w-full items-center justify-center border-b border-gray-100 px-4 transition-all transition-discrete ${isSelected ? "bg-primary text-white" : "text-primary hover:bg-primary hover:text-white"}`}
+						>
+							<span class="underline">{p.label}</span>
+						</a>
+					);
+				})
+			}
+		</ul>
+		<div class="flex h-16.5 items-center justify-center gap-10 px-2.5">
+			<a href="https://x.com">
+				<Image src={xLogo} alt="X logo" class="h-5.5 w-auto" />
+			</a>
+			<a href="https://instagram.com">
+				<Image src={instagramLogo} alt="Instagram logo" class="h-5.5 w-auto" />
+			</a>
+		</div>
+	</div>
+</header>
+<div class="h-16.5"></div>

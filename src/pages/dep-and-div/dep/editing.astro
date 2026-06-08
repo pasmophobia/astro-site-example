@@ -1,0 +1,65 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Image1 from "../../../assets/dep-and-div/editing_1.webp";
+import Image2 from "../../../assets/dep-and-div/editing_2.webp";
+import DepDivLayout from "../../../layouts/DepDivLayout.astro";
+---
+
+<DepDivLayout department="editing">
+	<div class="py-8">
+		<Heading2> About Imaging & Data </Heading2>
+		<Paragraph>
+			The <span class="text-editing font-bold">mission handbook</span> every cadet
+			carries on Launch Day. All the graphics you spot around the site. The truth
+			is, we — the <span class="text-editing font-bold"
+				>Imaging & Data team</span
+			> — make all of it. From producing the handbook to creating the graphics and
+			briefing materials that bring Launch Day to life, we handle it all. We build
+			everything in Adobe Illustrator, and you'll pick up real design skills through
+			hands-on practice. "I love designing!" or "Maybe I'd like to give it a try…"
+			— that spark is all you need! We run workshops, so it's beginner-friendly and
+			easy to start from zero. Your own <span class="text-editing font-bold"
+				>design</span
+			> becomes the "face" of Launch Day. Want to experience that? Let's color Launch
+			Day together!
+		</Paragraph>
+	</div>
+
+	<div class="py-8">
+		<Heading2> Why cadets love it </Heading2>
+		<ul class="list-disc px-12">
+			<li>
+				You build real design skills! And honestly everyone's lovely — a relaxed
+				team in the best way (Saku)
+			</li>
+			<li>
+				Lots of free spirits!<br />
+				Seriously homey! Such a comfortable place!<br />
+				Our team lead is adorable! (Dai)
+			</li>
+			<li>
+				Every single person is kind, funny, and free-spirited! A super cozy,
+				easygoing team!<br />
+				The sense of accomplishment when the handbook is finished is incredible! (Omu)
+			</li>
+			<li>
+				Unlike other teams, you get to work on the handbook — a piece that
+				physically lasts! If you're into design or making things, come join
+				Imaging & Data!! (Issei)
+			</li>
+			<li>Everyone's personality just bursts out here! (Zara)</li>
+		</ul>
+	</div>
+	<div
+		class="flex flex-col items-center justify-center gap-8 py-8 md:flex-row md:flex-nowrap"
+	>
+		<div class="w-full max-w-md md:h-[min(16rem,28vw)] md:w-auto">
+			<BorderedImage image={Image1} alt="Photo 1" />
+		</div>
+		<div class="w-full max-w-md md:h-[min(16rem,28vw)] md:w-auto">
+			<BorderedImage image={Image2} alt="Photo 2" />
+		</div>
+	</div>
+</DepDivLayout>

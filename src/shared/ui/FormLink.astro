@@ -1,0 +1,30 @@
+---
+interface Props {
+	href: string;
+	label: string;
+	comingSoon?: boolean;
+}
+
+const { href, label, comingSoon = false } = Astro.props;
+---
+
+<div class="relative m-[10px] w-fit">
+	<a
+		href={comingSoon ? undefined : href}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="text-textgray hover:bg-primary border-primary inline-block min-w-[200px] rounded-lg border-2 bg-white px-10 py-5 text-center transition-colors hover:text-white"
+	>
+		{label}
+	</a>
+
+	<!-- Coming Soon オーバーレイ -->
+	{
+		comingSoon && (
+			<div class="border-primary absolute inset-0 flex items-center justify-center rounded-lg border-3 bg-black/50">
+				<span class="text-sm font-bold text-white">Coming Soon</span>
+			</div>
+		)
+	}
+</div>
+<!-- <FormLink href="https://google.com" label="申し込みはこちら" comingSoon={true} /> -->

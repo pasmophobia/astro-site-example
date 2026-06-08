@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+	--color-textgray: #3a3f4a;
+	--color-primary: #4f7cff;
+	--color-secondary: #ced8ff;
+	--font-sans: "Space Grotesk";
+	--color-editing: #02b340;
+	--color-planning: #ffc300;
+	--color-promotion: #f08426;
+	--color-network: #00b9ff;
+	--color-domestic: #ff0005;
+	--color-public: #ff5aa2;
+	--color-mascot: #1abc9c;
+	--color-decoration: #2500ff;
+	--color-fair: #643500;
+	--color-grandprix: #9e2548;
+	--color-cheer: #b8d200;
+	--color-mystery: #e91ed7;
+	--color-accounting: #7c3aed;
+}

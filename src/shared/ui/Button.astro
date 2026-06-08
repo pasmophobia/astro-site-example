@@ -1,0 +1,11 @@
+---
+import "../../styles/global.css"; // この行を追加
+const { href } = Astro.props;
+---
+
+<a
+	href={href}
+	class="text-textgray border-primary hover:bg-primary/50 active:bg-primary flex h-[30px] w-[112px] items-center justify-center rounded-[12px] border-2 bg-white text-[15.75px] active:text-white md:h-[48px] md:w-[180px] md:rounded-[20px] md:border-[3px] md:text-[20px]"
+>
+	<slot />
+</a>

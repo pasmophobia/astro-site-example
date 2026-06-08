@@ -1,0 +1,53 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Image1 from "../../../assets/dep-and-div/domestic_1.webp";
+import Image2 from "../../../assets/dep-and-div/domestic_2.webp";
+import DepDivLayout from "../../../layouts/DepDivLayout.astro";
+---
+
+<DepDivLayout department="domestic">
+	<div class="py-8">
+		<Heading2> About Navigation </Heading2>
+		<Paragraph>
+			<span class="text-domestic font-bold">Navigation</span> plots the course for
+			every mission and supports the teams that want to take part in Launch Day! The
+			headline demos, the student exhibit program, the stage acts and the open lab
+			tours are all coordinated right here, by <span
+				class="text-domestic font-bold">Navigation</span
+			>. The Division holds 14 sub-teams, with work ranging from recruiting and
+			supporting participating teams to running the info desk and equipment
+			loans on launch day. If you want to work with teams, take on the heart of
+			the mission, and build Launch Day together with your crew, come join <span
+				class="text-domestic font-bold">Navigation</span
+			>!
+		</Paragraph>
+	</div>
+
+	<div class="py-8">
+		<Heading2> Why cadets love it </Heading2>
+		<ul class="list-disc px-12">
+			<li>High energy (Taka)</li>
+			<li>Fun to talk to anyone here! (Saka)</li>
+			<li>
+				The central crew that oversees student booths, exhibits and lab tours —
+				the true heart of the mission! Busy all year, but that's what brings us
+				close, and the sense of accomplishment when the day ends is unmatched!
+				(Chami)
+			</li>
+			<li>You will always find something you want to do! (Yana)</li>
+			<li>You get to move Launch Day in a big way yourself (Ryuuu)</li>
+		</ul>
+	</div>
+	<div
+		class="flex flex-col items-center justify-center gap-8 py-8 md:flex-row md:flex-nowrap"
+	>
+		<div class="w-full max-w-md md:h-[min(16rem,28vw)] md:w-auto">
+			<BorderedImage image={Image1} alt="Photo 1" />
+		</div>
+		<div class="w-full max-w-md md:h-[min(16rem,28vw)] md:w-auto">
+			<BorderedImage image={Image2} alt="Photo 2" />
+		</div>
+	</div>
+</DepDivLayout>

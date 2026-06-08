@@ -1,0 +1,38 @@
+---
+import { getChain } from "../routes/chain.ts";
+import type { AllPaths } from "../routes/types.ts";
+
+interface Props {
+	path: AllPaths;
+	articleName?: string;
+}
+
+const { path, articleName } = Astro.props;
+const chain = getChain(path);
+---
+
+<div class="flex gap-2.25">
+	{
+		chain.slice(0, chain.length - 1).map((node) => (
+			<>
+				<a class="text-primary text-[14px] underline" href={node.path}>
+					{node.label}
+				</a>
+				<span class="text-textgray text-[15px]">/</span>
+			</>
+		))
+	}
+	<a
+		class="text-primary text-[14px] font-medium"
+		href={chain[chain.length - 1].path}>{chain[chain.length - 1].label}</a
+	>
+
+	{
+		articleName && (
+			<>
+				<span class="text-textgray text-[15px] font-bold">・</span>
+				<span class="text-textgray text-[14px]">{articleName}</span>
+			</>
+		)
+	}
+</div>

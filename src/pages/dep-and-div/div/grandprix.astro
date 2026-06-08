@@ -1,0 +1,58 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import Image1 from "../../../assets/dep-and-div/grandprix_1.webp";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import DepDivLayout from "../../../layouts/DepDivLayout.astro";
+---
+
+<DepDivLayout department="grandprix">
+	<div class="py-4">
+		<Heading2> About Launch Operations </Heading2>
+		<Paragraph>
+			<span class="text-grandprix font-bold">Launch Operations</span> is the team
+			that plans and runs the climactic finale of Launch Day — the "<span
+				class="text-grandprix font-bold">Launch Showcase</span
+			>"! If you want to support the event from behind the scenes, take on
+			something new, or fire up the crowd as a host in front of a big audience…
+			Launch Operations welcomes you! With us, you can be involved in everything
+			from designing the voting and showcase to promo and running the live stage
+			on the day! First-years take the lead, so it's a real draw to build it all
+			together, side by side with peers from across Divisions! Grab an
+			experience you can't get anywhere else, right here at <span
+				class="text-grandprix font-bold">Launch Operations</span
+			>!!
+		</Paragraph>
+	</div>
+
+	<div class="py-4">
+		<Heading2> Why cadets love it </Heading2>
+		<ul class="list-disc px-12">
+			<li>
+				So many people here are dedicated enough that the team runs even with a
+				few slackers around (Saka)
+			</li>
+			<li>The team lead is adorable every year (Under River)</li>
+			<li>
+				Your circle of friends grows<br />
+				It's probably the only team led mainly by first-years! There's chatter and
+				real work, and it's a blast (Wani)
+			</li>
+			<li>First-years are at the center of it all. (Yusuke)</li>
+			<li>
+				"You get to cap off Launch Day!!<br />
+				It's the event that crowns the single best act of them all!<br />
+				In other words, you become the spark that heats up the whole competition!<br
+				/>
+				We also run a prize-draw at the Launch Operations tent!<br />
+				You get to see kids light up when they win a treat!" (That'd be me)
+			</li>
+		</ul>
+	</div>
+
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-md md:h-[min(20rem,28vw)] md:w-auto">
+			<BorderedImage image={Image1} alt="Photo 1" />
+		</div>
+	</div>
+</DepDivLayout>

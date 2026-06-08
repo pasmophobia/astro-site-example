@@ -1,0 +1,33 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import DepDivLayout from "../../../layouts/DepDivLayout.astro";
+---
+
+<DepDivLayout department="accounting">
+	<div class="py-8">
+		<Heading2> About Logistics </Heading2>
+		<Paragraph>
+			<span class="text-accounting font-bold">Logistics</span>
+			is the team that guards the Academy's resources. Running Launch Day means a
+			lot of resources change hands, and it's <span
+				class="text-accounting font-bold">Logistics</span
+			> that single-handedly takes on the budgeting, management, and settling of accounts.
+			We gather each Division's budget requests and check carefully that the books
+			balance, supporting the whole operation from the side of the numbers. A tight-knit
+			crew working behind the scenes, we're an indispensable part of the Academy!
+		</Paragraph>
+	</div>
+
+	<div class="py-8">
+		<Heading2> Why cadets love it </Heading2>
+		<ul class="list-disc px-12">
+			<li>You see how resources flow — great real-world experience!</li>
+			<li>A small, tight-knit crew with a homey feel</li>
+			<li>Plenty of get-togethers, so you become close with everyone!</li>
+			<li>
+				Even if you're numbers-shy, the seniors patiently teach you the ropes
+			</li>
+		</ul>
+	</div>
+</DepDivLayout>

@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import slide1 from "../../assets/HeroSlides/hero1.png";
+import slide2 from "../../assets/HeroSlides/hero2.png";
+import slide3 from "../../assets/HeroSlides/hero3.png";
+---
+
+<section
+	class="border-t-primary border-b-primary relative h-[91.4vh] w-full overflow-hidden border-t-[1vw] border-b-[1vw]"
+>
+	<div
+		class="border-t-primary absolute top-0 left-0 z-10 h-0 w-0 border-t-[17vw] border-r-[24vw] border-r-transparent"
+	>
+	</div>
+	<div
+		class="border-b-primary absolute right-0 bottom-0 z-10 h-0 w-0 border-b-[17vw] border-l-[24vw] border-l-transparent"
+	>
+	</div>
+	<div class="absolute top-[40%] left-[8vw] flex text-[18px] md:text-5xl">
+		<div class="z-11 leading-10 tracking-widest md:leading-25">
+			<span class="text-textgray bg-white">#Building the </span><span
+				class="text-primary bg-white">Launch</span
+			><br />
+			<span class="text-textgray bg-white">#Reaching the </span><span
+				class="text-primary bg-white">Stars</span
+			>
+		</div>
+	</div>
+
+	<div
+		class="absolute right-0 h-full"
+		style=" opacity: 0;
+                animation: fade 15s infinite;"
+	>
+		<Image
+			src={slide1}
+			alt="slideimage_1"
+			class="w-[100%] md:w-[80vw] md:rounded-l-3xl"
+		/>
+	</div>
+	<div
+		class="absolute right-0 h-full"
+		style=" opacity: 0;
+                animation: fade 15s infinite;
+                animation-delay: 5s;"
+	>
+		<Image
+			src={slide2}
+			alt="slideimage_2"
+			class="w-[100%] md:w-[80vw] md:rounded-l-3xl"
+		/>
+	</div>
+	<div
+		class="absolute right-0 h-full"
+		style=" opacity: 0;
+                animation: fade 15s infinite;
+                animation-delay: 10s;"
+	>
+		<Image
+			src={slide3}
+			alt="slideimage_3"
+			class="w-[100%] md:w-[80vw] md:rounded-l-3xl"
+		/>
+	</div>
+</section>
+
+<style>
+	@keyframes fade {
+		0% {
+			opacity: 0;
+		}
+		6% {
+			opacity: 1;
+		}
+		30% {
+			opacity: 1;
+		}
+		40% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+</style>

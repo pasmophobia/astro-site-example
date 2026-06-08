@@ -1,0 +1,98 @@
+---
+import Image from "astro/components/Image.astro";
+import instagramLogo from "../../assets/instagram-logo-white.svg";
+import logo from "../../assets/j_transparent_white_logo.svg";
+import xLogo from "../../assets/x-logo-white.svg";
+import youtubeLogo from "../../assets/youtube-logo.svg";
+import { paths } from "../routes/paths";
+---
+
+<footer>
+	<div
+		class="bg-primary flex flex-col items-center justify-evenly text-white md:flex-row"
+	>
+		<div class="order-5 flex w-fit flex-col items-center py-8 md:order-1">
+			<Image src={logo} alt="Academy logo" class="my-4 h-24 w-auto md:h-32" />
+			<p class="text-center text-xl md:text-left">
+				Orbit Space Academy<br />Cadet Portal
+			</p>
+		</div>
+
+		<div class="order-2 h-0.25 w-3/4 bg-white md:h-52 md:w-0.25"></div>
+
+		<nav class="order-1 flex w-fit flex-col items-center py-8 md:order-3">
+			<ul class="w-fit">
+				{
+					paths.children.map((p) => {
+						return (
+							<li>
+								<a href={p.path} class="block">
+									<p class="my-4 text-center text-xl whitespace-nowrap md:text-left">
+										{p.label}
+									</p>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+
+		<div class="order-4 h-0.25 w-3/4 bg-white md:h-52 md:w-0.25"></div>
+
+		<div class="order-3 flex w-fit flex-col items-center py-8 md:order-5">
+			<div class="w-fit">
+				<ul>
+					<li>
+						<a href="https://example.com/newsletter"
+							><p
+								class="my-4 text-center text-xl whitespace-nowrap md:text-left"
+							>
+								Cadet Newsletter
+							</p></a
+						>
+					</li>
+				</ul>
+				<ul class="mb-4">
+					<li>
+						<a href="https://example.com/launch"
+							><p
+								class="my-4 text-center text-xl whitespace-nowrap md:text-left"
+							>
+								Launch Day Site
+							</p></a
+						>
+					</li>
+					<li>
+						<a href="https://example.com"
+							><p
+								class="my-4 text-center text-xl whitespace-nowrap md:text-left"
+							>
+								Academy Main Site
+							</p></a
+						>
+					</li>
+				</ul>
+				<div class="my-4 flex justify-center gap-6 md:justify-start">
+					<a href="https://x.com"
+						><Image src={xLogo} alt="X logo" class="h-7 w-auto" /></a
+					>
+					<a href="https://instagram.com"
+						><Image
+							src={instagramLogo}
+							alt="Instagram logo"
+							class="h-7 w-auto"
+						/></a
+					>
+					<a href="https://youtube.com"
+						><Image
+							src={youtubeLogo}
+							alt="YouTube logo"
+							class="h-7 w-auto"
+						/></a
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>

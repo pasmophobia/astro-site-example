@@ -1,0 +1,23 @@
+---
+interface Props {
+	size?: string;
+	color?: string;
+}
+
+const { size = "1.3rem" } = Astro.props;
+---
+
+<svg
+	width="29"
+	height="29"
+	viewBox="0 0 29 29"
+	xmlns="http://www.w3.org/2000/svg"
+	style={`width: ${size}; height: ${size}; fill: none;`}
+>
+	<path
+		d="M14.5 0.5C22.232 0.5 28.5 6.76801 28.5 14.5C28.5 22.232 22.232 28.5 14.5 28.5C6.76801 28.5 0.5 22.232 0.5 14.5C0.5 6.76801 6.76801 0.5 14.5 0.5Z"
+		stroke="currentColor"></path>
+	<path
+		d="M16.8484 15.1875H10V13.8125H16.8484L13.6984 9.9625L14.5 9L19 14.5L14.5 20L13.6984 19.0375L16.8484 15.1875Z"
+		fill="currentColor"></path>
+</svg>

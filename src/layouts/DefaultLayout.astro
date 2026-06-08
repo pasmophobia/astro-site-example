@@ -1,0 +1,18 @@
+---
+import type { AllPaths } from "../shared/routes/types.ts";
+import Header from "../shared/ui/Header.astro";
+import Layout from "./Layout.astro";
+import Footer from "../shared/ui/Footer.astro";
+
+interface Props {
+	path: AllPaths;
+}
+
+const { path } = Astro.props;
+---
+
+<Layout>
+	<Header path={path} />
+	<slot />
+	<Footer />
+</Layout>

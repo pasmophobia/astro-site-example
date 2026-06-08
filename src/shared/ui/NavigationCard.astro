@@ -1,0 +1,19 @@
+---
+import ArrowIcon from "./ArrowIcon.astro";
+interface Props {
+	href: string;
+	target?: astroHTML.JSX.HTMLAttributeAnchorTarget | null;
+}
+const { href, target } = Astro.props;
+---
+
+<a
+	href={href}
+	target={target}
+	class="border-textgray hover:bg-primary hover:border-primary flex w-100 justify-between rounded-2xl border-2 px-8 py-7 transition-colors hover:text-white"
+>
+	<span>
+		<slot />
+	</span>
+	<ArrowIcon size="30px" />
+</a>

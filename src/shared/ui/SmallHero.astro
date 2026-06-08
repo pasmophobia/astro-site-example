@@ -1,0 +1,103 @@
+---
+const { title, department } = Astro.props;
+
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import Grid from "./../shape/grid.svg";
+import SmallHeroFrameBottom from "./../shape/SmallHeroFrameBottom.svg";
+import SmallHeroFrameBottom_Mobile from "./../shape/SmallHeroFrameBottom_Mobile.svg";
+import SmallHeroFrameTop from "./../shape/SmallHeroFrameTop.svg";
+import SmallHeroFrameTop_Mobile from "./../shape/SmallHeroFrameTop_Mobile.svg";
+import SmallHeroPolygon from "./../shape/SmallHeroPolygon.svg";
+import SmallHeroPolygon_Fair from "./../shape/SmallHeroPolygon_Ennichi.svg";
+import SmallHeroPolygon_Grandprix from "./../shape/SmallHeroPolygon_Guranpuri.svg";
+import SmallHeroPolygon_Editing from "./../shape/SmallHeroPolygon_Henshu.svg";
+import SmallHeroPolygon_Cheer from "./../shape/SmallHeroPolygon_Jutan.svg";
+import SmallHeroPolygon_Planning from "./../shape/SmallHeroPolygon_Kikaku.svg";
+import SmallHeroPolygon_Promotion from "./../shape/SmallHeroPolygon_Koho.svg";
+import SmallHeroPolygon_Mascot from "./../shape/SmallHeroPolygon_Maskotto.svg";
+import SmallHeroPolygon_Mystery from "./../shape/SmallHeroPolygon_Nazotoki.svg";
+import SmallHeroPolygon_Network from "./../shape/SmallHeroPolygon_Network.svg";
+import SmallHeroPolygon_Public from "./../shape/SmallHeroPolygon_Shogai.svg";
+import SmallHeroPolygon_Domestic from "./../shape/SmallHeroPolygon_Shonai.svg";
+import SmallHeroPolygon_Decoration from "./../shape/SmallHeroPolygon_Soshoku.svg";
+import Heading1 from "./Heading1.astro";
+import type { DivisionKey } from "../../features/dep-and-div/Divisions.ts";
+
+interface Props {
+	title: string;
+	department: DivisionKey;
+}
+
+const PolygonMap = {
+	editing: SmallHeroPolygon_Editing,
+	planning: SmallHeroPolygon_Planning,
+	promotion: SmallHeroPolygon_Promotion,
+	network: SmallHeroPolygon_Network,
+	public: SmallHeroPolygon_Public,
+	domestic: SmallHeroPolygon_Domestic,
+	accounting: SmallHeroPolygon,
+	fair: SmallHeroPolygon_Fair,
+	grandprix: SmallHeroPolygon_Grandprix,
+	cheer: SmallHeroPolygon_Cheer,
+	mascot: SmallHeroPolygon_Mascot,
+	mystery: SmallHeroPolygon_Mystery,
+	decoration: SmallHeroPolygon_Decoration,
+	other: SmallHeroPolygon,
+} satisfies Record<Props["department"], AstroComponentFactory>;
+
+const Polygon = PolygonMap[department];
+
+const ColorMap = {
+	editing: "--color-Editing",
+	planning: "--color-Planning",
+	promotion: "--color-Promotion",
+	network: "--color-Network",
+	public: "--color-Public",
+	domestic: "--color-Domestic",
+	accounting: "--color-accounting",
+	fair: "--color-Fair",
+	grandprix: "--color-Grandprix",
+	cheer: "--color-Cheer",
+	mascot: "--color-Mascot",
+	mystery: "--color-Mystery",
+	decoration: "--color-Decoration",
+	other: "--color-primary",
+} satisfies Record<Props["department"], string>;
+
+const Color = ColorMap[department];
+---
+
+<div class="relative h-36.75 w-full overflow-hidden md:h-116">
+	<!-- PC用 -->
+	<Grid
+		class="absolute -bottom-28 left-0 hidden h-auto w-1/4 opacity-20 md:block"
+		style={`fill: var(${Color});`}
+	/>
+	<Grid
+		class="absolute top-0 right-0 hidden h-auto w-1/4 opacity-20 md:block"
+		style={`fill: var(${Color});`}
+	/>
+	<Polygon
+		class="absolute top-[50%] left-[50%] hidden -translate-x-1/2 -translate-y-1/2 md:block"
+	/>
+	<div
+		class="border-primary absolute hidden h-full w-full border-t-18 border-b-18 border-solid md:block"
+	>
+	</div>
+	<SmallHeroFrameTop class="absolute top-0 left-0 hidden md:block" />
+	<SmallHeroFrameBottom class="absolute right-0 bottom-0 hidden md:block" />
+	<!-- PC用終わり -->
+
+	<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+		<Heading1><span class="text-primary">{title}</span></Heading1>
+	</div>
+
+	<!-- スマホ用 -->
+	<SmallHeroFrameTop_Mobile class="absolute top-0 left-0 md:hidden" />
+	<SmallHeroFrameBottom_Mobile class="absolute right-0 bottom-0 md:hidden" />
+	<div
+		class="border-primary absolute h-full w-full border-t-4 border-b-4 border-solid md:hidden"
+	>
+	</div>
+	<!-- スマホ用終わり -->
+</div>

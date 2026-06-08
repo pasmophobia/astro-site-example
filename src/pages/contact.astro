@@ -1,0 +1,38 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import Paragraph from "../shared/ui/Paragraph.astro";
+import Heading2 from "../shared/ui/Heading2.astro";
+import Heading3 from "../shared/ui/Heading3.astro";
+import NavigationCard from "../shared/ui/NavigationCard.astro";
+---
+
+<DefaultLayout path="/contact">
+	<SmallHero title="Contact" department="other" />
+	<MainContainer>
+		<Heading2>Orbit Space Academy</Heading2>
+		<Heading3>Address</Heading3>
+		<Paragraph>
+			Cadet Operations Building, Room 401, 2-12-1 Mission Way, Orbit City, OC
+			152-8550
+		</Paragraph>
+		<Heading3>Contact</Heading3>
+		<Paragraph>
+			TEL: 555-0134 <br />
+			FAX: 555-0134
+		</Paragraph>
+		<Heading2>Recruitment inquiries</Heading2>
+		<Paragraph>
+			For any questions about cadet recruitment, feel free to reach out below.
+			<div class="flex flex-wrap gap-8">
+				<NavigationCard href="https://example.com/contact-form"
+					>Contact form</NavigationCard
+				>
+				<NavigationCard target="_blank" href="https://example.com/chat"
+					>Recruitment chat</NavigationCard
+				>
+			</div>
+		</Paragraph>
+	</MainContainer>
+</DefaultLayout>

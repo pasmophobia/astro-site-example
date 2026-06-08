@@ -1,0 +1,49 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Image1 from "../../../assets/dep-and-div/network_1.webp";
+import DepDivLayout from "../../../layouts/DepDivLayout.astro";
+---
+
+<DepDivLayout department="network">
+	<div class="py-8">
+		<Heading2> About Flight Software </Heading2>
+		<Paragraph>
+			<span class="text-network font-bold">Flight Software</span> mainly builds the
+			websites for Launch Day and the Academy. With friendly seniors teaching you,
+			you can pick up real <span class="text-network font-bold"
+				>programming</span
+			> skills! We also put a lot into web design, running the Academy's servers,
+			and even app development! The best part is gaining hands-on engineering experience
+			while you learn. We also run team trips and plenty of casual hangouts — it's
+			a very homey crew! Experienced or total beginner, everyone's welcome, so come
+			join <span class="text-network font-bold">Flight Software</span>!
+		</Paragraph>
+	</div>
+
+	<div class="py-8">
+		<Heading2> Why cadets love it </Heading2>
+		<ul class="list-disc px-12">
+			<li>
+				Lots of folks who are cute like little animals — only fun people here
+				(nya-3)
+			</li>
+			<li>
+				Quietly close-knit! Not the loud "let's drink!" type — a homey vibe.
+				Perfect for me since the loud scene isn't my thing.<br />
+				Quiet, but we still travel together, do karaoke and throw afterparties.<br
+				/>
+				Small crew, so you get close with everyone.<br />
+				And we do serious technical work, so it's great if you want to actually code!
+				(Hidaka)
+			</li>
+		</ul>
+	</div>
+
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-md md:h-[min(20rem,28vw)] md:w-auto">
+			<BorderedImage image={Image1} alt="Photo 1" />
+		</div>
+	</div>
+</DepDivLayout>

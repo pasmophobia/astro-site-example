@@ -1,0 +1,55 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Image1 from "../../../assets/dep-and-div/public_1.webp";
+import Image2 from "../../../assets/dep-and-div/public_2.webp";
+import DepDivLayout from "../../../layouts/DepDivLayout.astro";
+---
+
+<DepDivLayout department="public">
+	<div class="py-8">
+		<Heading2> About Communications </Heading2>
+		<Paragraph>
+			<span class="text-public font-bold">Communications</span> is the link to the
+			outside world, securing the funding and equipment Launch Day needs. A mission
+			this size depends on <span class="text-public font-bold"
+				>partner support</span
+			>, and it's no exaggeration to say nothing flies without what <span
+				class="text-public font-bold">Communications</span
+			> brings in! Because the work centers on talking with people outside the Academy,
+			you pick up real-world email and phone etiquette that looks great on a resume.
+			The workload comes in waves, so most cadets balance it easily with classes,
+			jobs and other clubs. We host plenty of meals and hangouts too — the friendly
+			vibe is our favorite part! Come build Launch Day with us as the crew behind
+			the scenes!
+		</Paragraph>
+	</div>
+
+	<div class="py-8">
+		<Heading2> Why cadets love it </Heading2>
+		<ul class="list-disc px-12">
+			<li>A variety of types of people (Kyon)</li>
+			<li>
+				A bright, close-knit Division! We hang out with peers and seniors a ton,
+				yet everyone gets their work done. Amazing crew. (Wani)
+			</li>
+			<li>One team (Hakai)</li>
+			<li>
+				Great atmosphere and everyone's kind — a Division I really love! And the
+				work, dealing with people outside, will help your future career! (Ruru)
+			</li>
+			<li>We're always buzzing! (Maruri)</li>
+		</ul>
+	</div>
+	<div
+		class="flex flex-col items-center justify-center gap-8 py-8 md:flex-row md:flex-nowrap"
+	>
+		<div class="w-full max-w-md md:h-[min(16rem,28vw)] md:w-auto">
+			<BorderedImage image={Image1} alt="Photo 1" />
+		</div>
+		<div class="w-full max-w-md md:h-[min(16rem,28vw)] md:w-auto">
+			<BorderedImage image={Image2} alt="Photo 2" />
+		</div>
+	</div>
+</DepDivLayout>

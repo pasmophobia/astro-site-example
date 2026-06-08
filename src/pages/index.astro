@@ -1,0 +1,119 @@
+---
+import JiziPhoto from "../assets/jizi_photo.webp";
+import KoudaisaiPhoto from "../assets/koudaisai_photo.webp";
+import News from "../features/toppage/news.astro";
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import BorderedImage from "../shared/ui/BorderedImage.astro";
+import Heading1 from "../shared/ui/Heading1.astro";
+import LargeHero from "../shared/ui/LargeHero.astro";
+import Paragraph from "../shared/ui/Paragraph.astro";
+import DepCards from "../features/dep-and-div/DepCards.astro";
+import DivCards from "../features/dep-and-div/DivCards.astro";
+
+const newsData = [
+	{
+		date: "2026/3/6",
+		title: "The 2026 cadet recruitment site is now live!",
+		url: "/",
+	},
+];
+---
+
+<DefaultLayout path="/">
+	<LargeHero />
+	<MainContainer>
+		<News news={newsData} />
+
+		<div class="h-fit w-full gap-4">
+			<Heading1>
+				<span
+					class="decoration-textgray underline decoration-2 underline-offset-5"
+				>
+					What is <span class="text-primary">Orbit Academy</span>?</span
+				>
+			</Heading1>
+			<div class="flex flex-col gap-4 md:flex-row">
+				<div class="break-word w-full md:w-3/5">
+					<Paragraph>
+						Orbit Space Academy is the student crew that plans and runs
+						<span class="text-primary">Launch Day</span>, our annual flagship
+						mission. We are an official, fully student-led organization.<br />
+					</Paragraph>
+					<Paragraph>
+						We are split into Divisions and Special Teams, and we work together
+						as one crew to make every mission a success!
+					</Paragraph>
+				</div>
+				<div class="mx-auto h-fit max-w-sm md:w-2/5">
+					<BorderedImage image={JiziPhoto} alt="The crew at work" />
+				</div>
+			</div>
+		</div>
+		<div class="h-fit w-full gap-4">
+			<Heading1>
+				<span
+					class="decoration-textgray underline decoration-2 underline-offset-5"
+					>What is <span class="text-primary">Launch Day</span>?</span
+				>
+			</Heading1>
+			<div class="flex flex-col gap-4 md:flex-row">
+				<div class="break-word w-full md:w-3/5">
+					<Paragraph>
+						Launch Day is our annual mission showcase, held every November on
+						campus. This year marks the 53rd edition, and last year it drew
+						roughly 50,000 visitors.
+					</Paragraph>
+					<Paragraph>
+						On Launch Day more than 70 exhibits fill the grounds — live demos,
+						outdoor stage programs, open lectures and lab tours — and the whole
+						campus buzzes with mission energy.
+					</Paragraph>
+				</div>
+				<div class="mx-auto h-fit max-w-sm md:w-2/5">
+					<BorderedImage image={KoudaisaiPhoto} alt="Launch Day" />
+				</div>
+			</div>
+		</div>
+
+		<div class="h-fit w-full gap-4">
+			<div class="break-word w-full">
+				<Heading1
+					><span
+						class="decoration-textgray underline decoration-2 underline-offset-5"
+						>What are <span class="text-primary">Divisions</span>?</span
+					></Heading1
+				>
+				<Paragraph>
+					Every cadet joins one <span class="text-primary">Division</span> when they
+					sign on. There are seven core Divisions —
+					<span class="text-domestic">Navigation</span>, <span
+						class="text-public">Communications</span
+					>, <span class="text-planning">Mission Planning</span>, <span
+						class="text-editing">Imaging &amp; Data</span
+					>, <span class="text-promotion">Outreach</span> and <span
+						class="text-network">Flight Software</span
+					> — and each one carries out its own part of the mission.
+				</Paragraph>
+				<DepCards />
+			</div>
+		</div>
+
+		<div class="h-fit w-full gap-4">
+			<div class="break-word w-full">
+				<Heading1
+					><span
+						class="decoration-textgray underline decoration-2 underline-offset-5"
+						>What are <span class="text-primary">Special Teams</span>?</span
+					></Heading1
+				>
+				<Paragraph>
+					<span class="text-primary">Special Teams</span> take on the projects that
+					make Launch Day shine and keep the crew connected beyond the core Divisions.
+					There are currently six Special Teams.
+				</Paragraph>
+				<DivCards />
+			</div>
+		</div>
+	</MainContainer>
+</DefaultLayout>
