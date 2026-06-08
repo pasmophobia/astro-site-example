@@ -1,0 +1,51 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/snowflake.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="snowflake">
+	<div class="py-8">
+		<Heading2>About Snowflake</Heading2>
+		<Paragraph
+			>Lumen connects directly to <span class="text-snowflake font-bold"
+				>Snowflake</span
+			> so you can analyze product behavior against the same modelled tables your
+			data team already trusts. Import curated datasets in minutes and keep every
+			metric grounded in a single, governed source of truth.</Paragraph
+		>
+		<Paragraph
+			>The integration is fully two-way. Lumen reads your warehouse tables for
+			enrichment and segmentation, then streams product events back into your
+			warehouse so analysts can join behavioral data with the rest of your
+			business in their own queries.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Import modelled tables and views to enrich user and account profiles.
+			</li>
+			<li>
+				Export raw and aggregated Lumen events back into your warehouse schemas.
+			</li>
+			<li>
+				Schedule incremental syncs to keep both systems continuously up to date.
+			</li>
+			<li>
+				Map warehouse columns to Lumen properties with a guided field mapper.
+			</li>
+			<li>
+				Reuse governed metrics so dashboards and SQL stay perfectly aligned.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Snowflake in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

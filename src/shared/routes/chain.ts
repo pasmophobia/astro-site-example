@@ -34,11 +34,11 @@ function getChain_(parent: PathNode, path: string): PathNode[] | undefined {
  *
  * @example
  * ```ts
- * getChain("/dep-and-div/dep/domestic");
+ * getChain("/platform/features/dashboards");
  * // => [
- * //   { label: "Divisions & Teams", path: "/dep-and-div", children: [...] },
- * //   { label: "Divisions", path: "/dep-and-div/dep", children: [...] },
- * //   { label: "Navigation", path: "/dep-and-div/dep/domestic" }
+ * //   { label: "Platform", path: "/platform", children: [...] },
+ * //   { label: "Features", path: "/platform/features", children: [...] },
+ * //   { label: "Dashboards", path: "/platform/features/dashboards" }
  * // ]
  * ```
  */

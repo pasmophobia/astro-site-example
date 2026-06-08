@@ -1,0 +1,57 @@
+---
+import CatalogCard from "./CatalogCard.astro";
+import Paragraph from "../../shared/ui/Paragraph.astro";
+---
+
+<div
+	class="my-12 grid w-full grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-8"
+>
+	<CatalogCard name="dashboards">
+		<Paragraph>
+			Build shareable <span class="text-dashboards">dashboards</span> in minutes with
+			drag-and-drop charts, saved views and live tiles your whole team can read at
+			a glance.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="funnels">
+		<Paragraph>
+			Map any multi-step flow and see exactly where users drop off.
+			<span class="text-funnels">Funnels</span> break down conversion by step, time
+			window and segment.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="retention">
+		<Paragraph>
+			Measure whether people come back. <span class="text-retention"
+				>Retention</span
+			> charts and cohort grids show stickiness over days, weeks or custom events.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="segments">
+		<Paragraph>
+			Slice your users by behaviour, traits or campaign.
+			<span class="text-segments">Segments</span> are reusable everywhere — filter
+			any report with a click.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="alerts">
+		<Paragraph>
+			Get notified the moment a metric moves.
+			<span class="text-alerts">Alerts</span> watch for spikes, drops and anomalies
+			and ping the channels you already use.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="experiments">
+		<Paragraph>
+			Ship with confidence. <span class="text-experiments">Experiments</span> tie
+			A/B tests to real product metrics with built-in significance testing.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="governance">
+		<Paragraph>
+			Keep data clean and compliant. <span class="text-governance"
+				>Data Governance</span
+			> covers a tracking plan, schema validation and role-based access.
+		</Paragraph>
+	</CatalogCard>
+</div>

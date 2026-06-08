@@ -9,29 +9,29 @@ import NavigationCard from "../shared/ui/NavigationCard.astro";
 ---
 
 <DefaultLayout path="/contact">
-	<SmallHero title="Contact" department="other" />
+	<SmallHero title="Contact" item="other" />
 	<MainContainer>
-		<Heading2>Orbit Space Academy</Heading2>
-		<Heading3>Address</Heading3>
+		<Heading2>Lumen, Inc.</Heading2>
+		<Heading3>Office</Heading3>
 		<Paragraph>
-			Cadet Operations Building, Room 401, 2-12-1 Mission Way, Orbit City, OC
-			152-8550
+			500 Market Street, Suite 12, San Francisco, CA 94105, United States
 		</Paragraph>
-		<Heading3>Contact</Heading3>
+		<Heading3>General</Heading3>
 		<Paragraph>
-			TEL: 555-0134 <br />
-			FAX: 555-0134
+			Email: hello@example.com <br />
+			Phone: +1 (555) 0134
 		</Paragraph>
-		<Heading2>Recruitment inquiries</Heading2>
+		<Heading2>Get in touch</Heading2>
 		<Paragraph>
-			For any questions about cadet recruitment, feel free to reach out below.
+			Questions about plans, security or migrating your data? Reach out and
+			we'll get back to you within one business day.
 			<div class="flex flex-wrap gap-8">
-				<NavigationCard href="https://example.com/contact-form"
-					>Contact form</NavigationCard
-				>
-				<NavigationCard target="_blank" href="https://example.com/chat"
-					>Recruitment chat</NavigationCard
-				>
+				<NavigationCard href="https://example.com/sales">
+					Talk to sales
+				</NavigationCard>
+				<NavigationCard target="_blank" href="https://example.com/support">
+					Visit the help center
+				</NavigationCard>
 			</div>
 		</Paragraph>
 	</MainContainer>

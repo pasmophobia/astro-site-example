@@ -1,0 +1,55 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/segments.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="segments">
+	<div class="py-8">
+		<Heading2>About Segments</Heading2>
+		<Paragraph
+			><span class="text-segments font-bold">Segments</span> let you group users by
+			what they do and who they are, turning raw behaviour and traits into reusable
+			audiences. Define a segment once and reach for it across every report, so your
+			whole team analyses the same people the same way.</Paragraph
+		>
+		<Paragraph
+			>Apply a segment to any chart, funnel, or dashboard with a single click
+			and watch the numbers update instantly. Because segments stay in sync
+			downstream, the audiences you build in Lumen flow through to the rest of
+			your stack without manual exports or stale definitions.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Build segments from any combination of events, properties, and user
+				traits.
+			</li>
+			<li>
+				Apply a saved segment to any report in one click, with results updating
+				in real time.
+			</li>
+			<li>
+				Reuse the same segment definitions across charts, funnels, and
+				dashboards.
+			</li>
+			<li>
+				Keep segments in sync downstream so connected tools always receive
+				current audiences.
+			</li>
+			<li>
+				Layer multiple segments to compare cohorts side by side in a single
+				view.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Segments in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

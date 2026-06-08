@@ -1,0 +1,50 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/alerts.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="alerts">
+	<div class="py-8">
+		<Heading2>About Alerts</Heading2>
+		<Paragraph
+			><span class="text-alerts font-bold">Alerts</span> keeps your team ahead of
+			the numbers by watching every metric that matters around the clock. Set fixed
+			thresholds for the limits you already know, while seasonality-aware anomaly
+			detection catches the unexpected shifts that simple rules tend to miss.</Paragraph
+		>
+		<Paragraph
+			>When something needs attention, notifications reach the right people
+			through Slack, email, or custom webhooks within seconds. Each alert can be
+			acknowledged or snoozed in a single click, so your team stays focused
+			without losing track of what still needs a response.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Define static threshold rules for upper and lower bounds on any metric.
+			</li>
+			<li>
+				Detect unusual behavior automatically with seasonality-aware anomaly
+				models.
+			</li>
+			<li>
+				Route notifications to Slack channels, email, and custom webhook
+				endpoints.
+			</li>
+			<li>
+				Acknowledge alerts to signal ownership and prevent duplicate responses.
+			</li>
+			<li>Snooze noisy alerts for a set window to reduce alert fatigue.</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Alerts in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

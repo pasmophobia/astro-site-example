@@ -5,86 +5,86 @@ export const paths = {
 	path: "/",
 	children: [
 		{
-			label: "Divisions & Teams",
-			path: "/dep-and-div",
+			label: "Platform",
+			path: "/platform",
 			children: [
 				{
-					label: "Divisions",
-					path: "/dep-and-div/dep",
+					label: "Features",
+					path: "/platform/features",
 					children: [
 						{
-							label: "Navigation",
-							path: "/dep-and-div/dep/domestic",
+							label: "Dashboards",
+							path: "/platform/features/dashboards",
 						},
 						{
-							label: "Communications",
-							path: "/dep-and-div/dep/public",
+							label: "Funnels",
+							path: "/platform/features/funnels",
 						},
 						{
-							label: "Mission Planning",
-							path: "/dep-and-div/dep/planning",
+							label: "Retention",
+							path: "/platform/features/retention",
 						},
 						{
-							label: "Imaging & Data",
-							path: "/dep-and-div/dep/editing",
+							label: "Segments",
+							path: "/platform/features/segments",
 						},
 						{
-							label: "Outreach",
-							path: "/dep-and-div/dep/promotion",
+							label: "Alerts",
+							path: "/platform/features/alerts",
 						},
 						{
-							label: "Flight Software",
-							path: "/dep-and-div/dep/network",
+							label: "Experiments",
+							path: "/platform/features/experiments",
 						},
 						{
-							label: "Logistics",
-							path: "/dep-and-div/dep/accounting",
+							label: "Data Governance",
+							path: "/platform/features/governance",
 						},
 					],
 				},
 				{
-					label: "Special Teams",
-					path: "/dep-and-div/div",
+					label: "Integrations",
+					path: "/platform/integrations",
 					children: [
 						{
-							label: "Launch Operations",
-							path: "/dep-and-div/div/grandprix",
+							label: "Slack",
+							path: "/platform/integrations/slack",
 						},
 						{
-							label: "Habitat & Structures",
-							path: "/dep-and-div/div/decoration",
+							label: "GitHub",
+							path: "/platform/integrations/github",
 						},
 						{
-							label: "Cadet Support",
-							path: "/dep-and-div/div/cheer",
+							label: "Snowflake",
+							path: "/platform/integrations/snowflake",
 						},
 						{
-							label: "Mascot & Media",
-							path: "/dep-and-div/div/mascot",
+							label: "Salesforce",
+							path: "/platform/integrations/salesforce",
 						},
 						{
-							label: "Research Lab",
-							path: "/dep-and-div/div/mystery",
+							label: "Webhooks",
+							path: "/platform/integrations/webhooks",
 						},
 						{
-							label: "Public Tours",
-							path: "/dep-and-div/div/fair",
+							label: "BigQuery",
+							path: "/platform/integrations/bigquery",
 						},
 					],
 				},
 			],
 		},
 		{
-			label: "Calendar",
-			path: "/events",
+			label: "Roadmap",
+			path: "/roadmap",
 		},
 		{
 			label: "FAQ",
 			path: "/faq",
 		},
 		{
-			label: "Join",
-			path: "/join",
+			label: "Pricing",
+			path: "/pricing",
 		},
 		{
 			label: "Contact",

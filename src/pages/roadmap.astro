@@ -1,0 +1,94 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import Paragraph from "../shared/ui/Paragraph.astro";
+import Roadmap from "../shared/ui/Roadmap.astro";
+
+const groups = [
+	{
+		period: "Q1 2026 · Shipped",
+		items: [
+			{
+				title: "Dashboard editor 3.0",
+				status: "shipped" as const,
+				date: "March 2026",
+				description:
+					"A rebuilt drag-and-drop editor with live tiles, templates and faster load times.",
+				tags: ["Dashboards", "Performance"],
+			},
+			{
+				title: "EU data region",
+				status: "shipped" as const,
+				date: "February 2026",
+				description:
+					"Store and process event data entirely within the EU for compliance.",
+				tags: ["Governance"],
+			},
+			{
+				title: "Snowflake two-way sync",
+				status: "shipped" as const,
+				date: "January 2026",
+				tags: ["Integrations", "Snowflake"],
+			},
+		],
+	},
+	{
+		period: "Q2 2026 · In progress",
+		items: [
+			{
+				title: "Experiment auto-analysis",
+				status: "in-progress" as const,
+				date: "Targeting May 2026",
+				description:
+					"Automatic significance testing and guardrail metrics for every experiment.",
+				tags: ["Experiments"],
+			},
+			{
+				title: "Anomaly detection for alerts",
+				status: "in-progress" as const,
+				date: "Targeting June 2026",
+				description:
+					"Move beyond static thresholds with seasonality-aware anomaly alerts.",
+				tags: ["Alerts"],
+			},
+		],
+	},
+	{
+		period: "Q3 2026 · Planned",
+		items: [
+			{
+				title: "Natural-language queries",
+				status: "planned" as const,
+				date: "Planned",
+				description:
+					"Ask a question in plain English and get a chart back, ready to save.",
+				tags: ["Dashboards", "Segments"],
+			},
+			{
+				title: "Reverse ETL to Salesforce",
+				status: "planned" as const,
+				date: "Planned",
+				tags: ["Integrations", "Salesforce"],
+			},
+			{
+				title: "Mobile SDK v2",
+				status: "planned" as const,
+				date: "Planned",
+				tags: ["Data Governance"],
+			},
+		],
+	},
+];
+---
+
+<DefaultLayout path="/roadmap">
+	<SmallHero title="Roadmap" item="other" />
+	<MainContainer>
+		<Paragraph>
+			Here's what we've shipped recently and what's coming next. Dates are
+			targets, not promises — follow along as things move.
+		</Paragraph>
+		<Roadmap groups={groups} />
+	</MainContainer>
+</DefaultLayout>

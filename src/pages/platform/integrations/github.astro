@@ -1,0 +1,48 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/github.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="github">
+	<div class="py-8">
+		<Heading2>About GitHub</Heading2>
+		<Paragraph
+			>Connect <span class="text-github font-bold">GitHub</span> to Lumen and turn
+			every deploy, release, and pull request into context on your charts. The moment
+			a metric shifts, you can see exactly which ship caused it instead of guessing
+			across tools.</Paragraph
+		>
+		<Paragraph
+			>Deploys and releases are automatically rendered as annotations on your
+			dashboards, so engineering and product teams share a single, accurate
+			timeline. Linking commits and PRs to metric movements makes it effortless
+			to trace impact, confirm a hypothesis, and decide what to build next.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Automatically annotate any chart with GitHub deploys and releases.
+			</li>
+			<li>Link commits and pull requests directly to the metrics they move.</li>
+			<li>
+				Compare before-and-after trends for each ship to measure real impact.
+			</li>
+			<li>
+				Filter and search annotations by repository, branch, or release tag.
+			</li>
+			<li>
+				Keep engineering and product aligned on one shared deploy timeline.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="GitHub in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

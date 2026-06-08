@@ -1,0 +1,55 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/governance.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="governance">
+	<div class="py-8">
+		<Heading2>About Data Governance</Heading2>
+		<Paragraph
+			><span class="text-governance font-bold">Data Governance</span> keeps your analytics
+			trustworthy from the moment an event is collected. Define a shared tracking
+			plan, validate incoming events against their expected schema, and catch malformed
+			or unexpected data before it ever reaches a report.</Paragraph
+		>
+		<Paragraph
+			>Protect sensitive information with built-in PII controls, automatic
+			masking, and role-based access that scopes what each team member can see.
+			Every change is captured in a detailed audit log, so you always know who
+			did what and when.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Maintain a centralized tracking plan that documents every event and
+				property in one place.
+			</li>
+			<li>
+				Validate incoming events against their schema and quarantine data that
+				does not conform.
+			</li>
+			<li>
+				Detect, mask, and restrict personally identifiable information
+				automatically.
+			</li>
+			<li>
+				Control access with granular, role-based permissions across datasets and
+				reports.
+			</li>
+			<li>
+				Review a complete audit log of configuration and access changes over
+				time.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Data Governance in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

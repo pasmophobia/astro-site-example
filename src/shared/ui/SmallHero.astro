@@ -1,15 +1,14 @@
 ---
 import Heading1 from "./Heading1.astro";
-import type { DivisionKey } from "../../features/dep-and-div/Divisions.ts";
+import type { CatalogKey } from "../../features/catalog/catalog.ts";
 
 interface Props {
 	title: string;
-	department: DivisionKey;
+	item: CatalogKey;
 }
 
-const { title, department } = Astro.props;
-const accent =
-	department === "other" ? "--color-primary" : `--color-${department}`;
+const { title, item } = Astro.props;
+const accent = item === "other" ? "--color-primary" : `--color-${item}`;
 ---
 
 <section

@@ -1,0 +1,55 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/slack.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="slack">
+	<div class="py-8">
+		<Heading2>About Slack</Heading2>
+		<Paragraph
+			>Connect Lumen to <span class="text-slack font-bold">Slack</span> and bring
+			your product analytics into the conversations where your team already works.
+			Alerts, scheduled reports and weekly digests flow into the channels you choose,
+			so the right people see the right numbers without ever leaving their workspace.</Paragraph
+		>
+		<Paragraph
+			>Subscribe any channel to the metrics that matter to it and let updates
+			arrive automatically on your schedule. When an alert fires, your team can
+			reply to acknowledge it right in the thread, keeping context, ownership
+			and follow-up all in one place.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Send real-time metric alerts to any channel the moment a threshold is
+				crossed.
+			</li>
+			<li>
+				Deliver scheduled reports and weekly digests automatically to keep teams
+				aligned.
+			</li>
+			<li>
+				Subscribe individual channels to the specific metrics and dashboards
+				they care about.
+			</li>
+			<li>
+				Acknowledge alerts by replying in the thread, with status synced back to
+				Lumen.
+			</li>
+			<li>
+				Route different alert types to different channels so notifications stay
+				relevant.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Slack in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

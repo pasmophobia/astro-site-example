@@ -1,0 +1,49 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/bigquery.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="bigquery">
+	<div class="py-8">
+		<Heading2>About BigQuery</Heading2>
+		<Paragraph>
+			The <span class="text-bigquery font-bold">BigQuery</span> integration lets Lumen
+			deliver scheduled exports of your raw and modelled tables straight into your
+			data warehouse. Instead of keeping product analytics locked inside a single
+			tool, you get a clean, queryable copy of every event and aggregate right where
+			the rest of your data already lives.
+		</Paragraph>
+		<Paragraph>
+			Exports run on the schedule you define, with consistent schemas that stay
+			stable as your tracking evolves. That makes it easy to blend product
+			behavior with billing, marketing, and operational datasets to answer
+			questions no single source could on its own.
+		</Paragraph>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>Scheduled exports of both raw event streams and modelled tables.</li>
+			<li>
+				Stable, well-documented schemas that hold steady as tracking changes.
+			</li>
+			<li>
+				Configurable export frequency, from hourly batches to daily syncs.
+			</li>
+			<li>
+				Blend product analytics with billing, marketing, and operational data.
+			</li>
+			<li>
+				Query everything with standard SQL using your existing warehouse tools.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="BigQuery in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

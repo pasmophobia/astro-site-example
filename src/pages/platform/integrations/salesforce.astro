@@ -1,0 +1,56 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/salesforce.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="salesforce">
+	<div class="py-8">
+		<Heading2>About Salesforce</Heading2>
+		<Paragraph
+			>The Lumen integration for <span class="text-salesforce font-bold"
+				>Salesforce</span
+			> connects product usage directly to revenue, so your go-to-market teams can
+			act on how customers actually use the product. Enrich Salesforce accounts with
+			in-app behaviour and bring CRM context into every Lumen analysis.</Paragraph
+		>
+		<Paragraph
+			>Once connected, account and opportunity data flows into Lumen segments
+			while engagement signals flow back into Salesforce. Sales and customer
+			success see a single, trusted picture of each account without exporting
+			data or stitching together spreadsheets.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Sync Salesforce accounts and opportunities into Lumen to join product
+				usage with pipeline and revenue.
+			</li>
+			<li>
+				Push in-app behaviour and engagement scores back to Salesforce as custom
+				fields on accounts and contacts.
+			</li>
+			<li>
+				Use CRM fields such as plan tier, industry, and ARR to build and filter
+				Lumen segments.
+			</li>
+			<li>
+				Surface usage trends and product-qualified signals directly on the
+				Salesforce account record.
+			</li>
+			<li>
+				Keep data fresh with scheduled, bidirectional syncs and configurable
+				field mappings.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Salesforce in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

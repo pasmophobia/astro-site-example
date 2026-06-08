@@ -1,13 +1,12 @@
-# orbit2026
+# lumen-web
 
-A static recruitment-style site for the fictional **Orbit Space Academy** — a
-cadet-recruitment microsite.
+Marketing site for **Lumen**, a fictional product-analytics platform.
 
 > [!NOTE]
-> This repository is a **technical test fixture**. It deliberately reuses the
-> tech stack and directory layout of a real-world recruitment site, but every
-> piece of content (copy, names, imagery) is fictional and placeholder. It
-> exists for tooling, build, and benchmarking experiments.
+> This repository is a **technical test fixture**. The content, brand and
+> imagery are entirely invented placeholders; only the technical stack and
+> architecture are meaningful. It exists for tooling, build and benchmarking
+> experiments.
 
 ## Tech stack
 
@@ -48,17 +47,16 @@ Then open http://localhost:4321. Edits hot-reload in the browser.
 ## Project structure
 
 ```
-orbit2026/
+lumen-web/
 ├── public/              … static files served as-is (favicon, …)
 ├── src/
 │   ├── assets/          … images optimized at build time
 │   ├── features/        … page-specific composite components
 │   ├── layouts/         … shared page shells
 │   ├── pages/           … file-based routes
-│   │   └── dep-and-div/ … Divisions (dep) and Special Teams (div)
+│   │   └── platform/    … features + integrations (catalog)
 │   ├── shared/
 │   │   ├── routes/      … typed route tree + breadcrumb resolver
-│   │   ├── shape/       … decorative SVG shapes
 │   │   └── ui/          … reusable UI primitives
 │   └── styles/          … Tailwind theme tokens
 ├── astro.config.mjs
@@ -68,12 +66,12 @@ orbit2026/
 
 ## Content model
 
-The site has a top page plus four sections (Calendar, FAQ, Join, Contact) and a
-two-tier catalog of teams:
+A marketing-site IA plus a two-tier catalog:
 
-- **Divisions** (`/dep-and-div/dep/*`) — seven core teams.
-- **Special Teams** (`/dep-and-div/div/*`) — six project teams.
+- **Features** (`/platform/features/*`) — seven core product capabilities.
+- **Integrations** (`/platform/integrations/*`) — six integrations.
 
-Each unit is defined once in `src/features/dep-and-div/Divisions.ts` (title,
-theme color, path) and `src/shared/routes/paths.ts`, then rendered by its
-detail page, the card grids, and the breadcrumb/navigation components.
+Each item is defined once in `src/features/catalog/catalog.ts` (title, theme
+color, path) and `src/shared/routes/paths.ts`, then rendered by its detail
+page, the card grids, and the breadcrumb/navigation components. The `/roadmap`
+page renders a release-timeline component (`src/shared/ui/Roadmap.astro`).

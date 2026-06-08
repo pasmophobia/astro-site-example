@@ -1,0 +1,52 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/dashboards.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="dashboards">
+	<div class="py-8">
+		<Heading2>About Dashboards</Heading2>
+		<Paragraph
+			><span class="text-dashboards font-bold">Dashboards</span> are the visual home
+			base your whole team checks first. With a drag-and-drop chart builder, you can
+			turn raw product data into clear, shareable views in minutes, no SQL or engineering
+			tickets required.</Paragraph
+		>
+		<Paragraph
+			>Pin the metrics that matter most into live tiles that refresh
+			automatically, so every screen stays current without a manual reload. Save
+			and organize views for each team, then embed them wherever your
+			stakeholders already work.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Drag-and-drop chart builder for assembling visualizations without
+				writing code.
+			</li>
+			<li>
+				Saved views that let teams organize, name, and revisit their most
+				important layouts.
+			</li>
+			<li>
+				Live auto-refreshing tiles that keep every metric up to date in real
+				time.
+			</li>
+			<li>Ready-made templates to spin up a polished dashboard in seconds.</li>
+			<li>
+				Flexible embedding to surface insights inside the tools your
+				stakeholders already use.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Dashboards in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

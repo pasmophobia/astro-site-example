@@ -1,0 +1,22 @@
+---
+import { paths } from "../routes/paths.ts";
+import LinkCardGrid from "./LinkCardGrid.astro";
+
+const integrations = paths.children[0].children[1].children;
+
+const org = [
+	{
+		label: "Platform overview",
+		color: "#4f46e5",
+		path: paths.children[0].path,
+	},
+	{ label: "Slack", color: "#e11d48", path: integrations[0].path },
+	{ label: "GitHub", color: "#334155", path: integrations[1].path },
+	{ label: "Snowflake", color: "#0284c7", path: integrations[2].path },
+	{ label: "Salesforce", color: "#2563eb", path: integrations[3].path },
+	{ label: "Webhooks", color: "#d946ef", path: integrations[4].path },
+	{ label: "BigQuery", color: "#ea580c", path: integrations[5].path },
+];
+---
+
+<LinkCardGrid org={org} />

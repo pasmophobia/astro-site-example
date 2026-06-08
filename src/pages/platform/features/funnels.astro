@@ -1,0 +1,55 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/funnels.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="funnels">
+	<div class="py-8">
+		<Heading2>About Funnels</Heading2>
+		<Paragraph
+			><span class="text-funnels font-bold">Funnels</span> let you map the multi-step
+			journeys that matter most to your business and watch exactly where users move
+			forward or fall away. By visualizing conversion across each stage, your team
+			can pinpoint friction and prioritize the fixes that move the metrics that count.</Paragraph
+		>
+		<Paragraph
+			>Define the steps that lead to success, then measure how many users
+			complete each one within a window you control. With segment and date
+			comparisons built in, you can turn raw event data into a clear, shareable
+			story about how people convert.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Visualize step-by-step drop-off to see exactly where users abandon the
+				path.
+			</li>
+			<li>
+				Set custom conversion windows to control how long a user has to complete
+				the funnel.
+			</li>
+			<li>
+				Measure time-to-convert between any two steps to surface delays and
+				bottlenecks.
+			</li>
+			<li>
+				Compare conversion across user segments to understand which audiences
+				perform best.
+			</li>
+			<li>
+				Trend conversion over date ranges to track the impact of releases and
+				campaigns.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Funnels in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

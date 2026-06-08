@@ -1,0 +1,49 @@
+---
+import CatalogCard from "./CatalogCard.astro";
+import Paragraph from "../../shared/ui/Paragraph.astro";
+---
+
+<div
+	class="my-12 grid w-full grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-8"
+>
+	<CatalogCard name="slack">
+		<Paragraph>
+			Send alerts, reports and weekly digests straight to
+			<span class="text-slack">Slack</span>. Subscribe any channel to the
+			metrics that matter to it.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="github">
+		<Paragraph>
+			Connect releases to outcomes. <span class="text-github">GitHub</span> deploys
+			annotate your charts so you can see the impact of every ship.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="snowflake">
+		<Paragraph>
+			Sync modelled events both ways with <span class="text-snowflake"
+				>Snowflake</span
+			>. Query the same source of truth your data team already trusts.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="salesforce">
+		<Paragraph>
+			Join product usage with revenue. The <span class="text-salesforce"
+				>Salesforce</span
+			> integration enriches accounts with in-app behaviour.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="webhooks">
+		<Paragraph>
+			Stream events anywhere. <span class="text-webhooks">Webhooks</span> fire on
+			alerts, cohorts and thresholds so you can wire up any workflow.
+		</Paragraph>
+	</CatalogCard>
+	<CatalogCard name="bigquery">
+		<Paragraph>
+			Export raw and modelled tables to <span class="text-bigquery"
+				>BigQuery</span
+			> on a schedule, then blend them with the rest of your warehouse.
+		</Paragraph>
+	</CatalogCard>
+</div>

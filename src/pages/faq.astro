@@ -6,51 +6,42 @@ import FaqBox from "../shared/ui/FaqBox.astro";
 ---
 
 <DefaultLayout path="/faq">
-	<SmallHero title="FAQ" department="other" />
+	<SmallHero title="FAQ" item="other" />
 	<MainContainer>
 		<div class="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
-			<FaqBox title="When do you meet?">
-				We meet every Wednesday and Friday. It varies a little by Division and
-				season, but Wednesdays start around 14:00 and Fridays around 18:00.
+			<FaqBox title="Is there a free plan?">
+				Yes. The Free plan covers up to 1 million events per month with core
+				dashboards and funnels — no credit card required to start.
 			</FaqBox>
-			<FaqBox title="How many cadets are there?">
-				Around 230 cadets across the second and third years. We're one of the
-				larger crews on campus.
+			<FaqBox title="How is pricing calculated?">
+				Paid plans are billed by monthly tracked events plus the number of
+				seats. You can estimate your cost on the pricing page, and we'll alert
+				you well before you reach a limit.
 			</FaqBox>
-			<FaqBox title="Can I have a part-time job?">
-				Absolutely. Some Divisions ask you to ease off right before Launch Day,
-				but otherwise it's easy to balance. Most cadets work part-time alongside
-				the Academy.
+			<FaqBox title="Where is my data stored?">
+				Data is stored in the region you choose at signup. US and EU regions are
+				available today, with data kept within the selected region.
 			</FaqBox>
-			<FaqBox title="Can I be in another club too?">
-				Depending on your job and other plans, it usually works out fine. Plenty
-				of cadets are in other clubs at the same time.
+			<FaqBox title="Do I need to know SQL?">
+				No. Dashboards, funnels and segments are fully visual. If you do want
+				SQL, a query editor and warehouse sync are available on paid plans.
 			</FaqBox>
-			<FaqBox title="What does it cost?">
-				This year's enrollment fee is $40, which includes the crew jacket you'll
-				wear on Launch Day. After enrolling, there's an annual fee (this year
-				$40) paid around the start of the new year (March). Some Divisions also
-				cover part of the Adobe software cost.
+			<FaqBox title="Which integrations are supported?">
+				Lumen connects with Slack, GitHub, Snowflake, Salesforce, BigQuery and
+				generic webhooks today. More are on the roadmap.
 			</FaqBox>
-			<FaqBox title="Are there past exam papers?">
-				With so many cadets, past exam papers gather easily. There's a big
-				archive that seniors have passed down.
+			<FaqBox title="How do I get data in?">
+				Use our JavaScript, server-side or mobile SDKs, or stream events from
+				your warehouse. Most teams send their first events within an afternoon.
 			</FaqBox>
-			<FaqBox title="Can non-first-years join?">
-				The work follows the first-year track, but you can absolutely join with
-				no problem.
+			<FaqBox title="Is Lumen secure and compliant?">
+				Lumen is SOC 2 Type II compliant, encrypts data in transit and at rest,
+				and supports SSO and role-based access on Team and Enterprise plans.
 			</FaqBox>
-			<FaqBox title="Do you connect with other academies?">
-				Yes. There's a year-round exchange, the "Inter-Academy Mission Council",
-				and we lend each other extra crew on launch days.
+			<FaqBox title="What support is included?">
+				All plans include docs and community support. Team plans add email
+				support, and Enterprise adds a dedicated success manager and SLAs.
 			</FaqBox>
-
-			<!-- <FaqBox title="When do you meet?">
-        Flight Software mostly meets on Fridays!!!
-    </FaqBox>
-        <FaqBox title="When do you meet?">
-        Flight Software mostly meets on Fridays!!!
-    </FaqBox> -->
 		</div>
 	</MainContainer>
 </DefaultLayout>

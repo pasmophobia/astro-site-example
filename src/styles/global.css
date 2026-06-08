@@ -5,17 +5,21 @@
 	--color-primary: #4f46e5;
 	--color-secondary: #e0e7ff;
 	--font-sans: "Inter";
-	--color-editing: #10b981;
-	--color-planning: #f59e0b;
-	--color-promotion: #f97316;
-	--color-network: #0ea5e9;
-	--color-domestic: #ef4444;
-	--color-public: #ec4899;
-	--color-mascot: #14b8a6;
-	--color-decoration: #6366f1;
-	--color-fair: #a16207;
-	--color-grandprix: #be123c;
-	--color-cheer: #65a30d;
-	--color-mystery: #d946ef;
-	--color-accounting: #8b5cf6;
+
+	/* feature accents */
+	--color-dashboards: #6366f1;
+	--color-funnels: #0ea5e9;
+	--color-retention: #10b981;
+	--color-segments: #f59e0b;
+	--color-alerts: #ef4444;
+	--color-experiments: #8b5cf6;
+	--color-governance: #14b8a6;
+
+	/* integration accents */
+	--color-slack: #e11d48;
+	--color-github: #334155;
+	--color-snowflake: #0284c7;
+	--color-salesforce: #2563eb;
+	--color-webhooks: #d946ef;
+	--color-bigquery: #ea580c;
 }

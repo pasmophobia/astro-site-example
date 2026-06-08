@@ -1,0 +1,50 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/retention.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="retention">
+	<div class="py-8">
+		<Heading2>About Retention</Heading2>
+		<Paragraph
+			>Lumen <span class="text-retention font-bold">Retention</span> shows you how
+			well your product holds onto the people who try it. Plot retention curves over
+			days, weeks, or months and instantly see where users drop off and where they
+			keep coming back.</Paragraph
+		>
+		<Paragraph
+			>Go beyond a single signup metric by analyzing behavior across cohorts and
+			return events that matter to your business. Compare how groups of users
+			evolve over time and turn that insight into a clear roadmap for improving
+			long-term engagement.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Visualize retention curves across daily, weekly, and monthly intervals.
+			</li>
+			<li>
+				Break down behavior with interactive cohort grids segmented by signup
+				date or user attributes.
+			</li>
+			<li>
+				Track stickiness with built-in DAU/MAU ratios to measure habitual usage.
+			</li>
+			<li>Define retention on any custom return event, not just logins.</li>
+			<li>
+				Compare cohorts side by side to surface the changes that drive lasting
+				engagement.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Retention in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

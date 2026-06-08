@@ -1,0 +1,29 @@
+---
+import DefaultLayout from "../../../layouts/DefaultLayout.astro";
+import MainContainer from "../../../layouts/MainContainer.astro";
+import Heading1 from "../../../shared/ui/Heading1.astro";
+import FeatureCards from "../../../features/catalog/FeatureCards.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import Breadcrumbs from "../../../shared/ui/Breadcrumbs.astro";
+---
+
+<DefaultLayout path="/platform">
+	<MainContainer>
+		<Breadcrumbs path="/platform/features" />
+		<div class="h-fit w-full gap-4">
+			<div class="break-word w-full">
+				<Heading1
+					><span
+						class="decoration-textgray underline decoration-2 underline-offset-5"
+						>Core <span class="text-primary">features</span></span
+					></Heading1
+				>
+				<Paragraph>
+					Everything you need to measure and improve your product, built on one
+					shared event model.
+				</Paragraph>
+				<FeatureCards />
+			</div>
+		</div>
+	</MainContainer>
+</DefaultLayout>

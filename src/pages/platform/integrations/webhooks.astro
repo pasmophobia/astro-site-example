@@ -1,0 +1,55 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/webhooks.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="webhooks">
+	<div class="py-8">
+		<Heading2>About Webhooks</Heading2>
+		<Paragraph
+			><span class="text-webhooks font-bold">Webhooks</span> let Lumen stream events
+			anywhere, firing signed payloads the moment an alert triggers, a user enters
+			a cohort, or a key threshold is breached. Instead of polling for changes, your
+			systems react in real time to the analytics signals that matter most.</Paragraph
+		>
+		<Paragraph
+			>Every delivery is cryptographically signed, so downstream services can
+			verify authenticity before they act. With flexible event subscriptions and
+			automatic retries, you can wire Lumen into any tool in your stack and keep
+			every workflow perfectly in sync.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Signed payloads with HMAC signatures for verifiable, tamper-proof
+				delivery
+			</li>
+			<li>
+				Granular event subscriptions for alerts, cohort entry, and threshold
+				breaches
+			</li>
+			<li>
+				Automatic retries with exponential backoff to guarantee at-least-once
+				delivery
+			</li>
+			<li>
+				Delivery logs and one-click replay to inspect, debug, and resend any
+				event
+			</li>
+			<li>
+				Configurable endpoints that route events to any downstream workflow or
+				service
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Webhooks in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>

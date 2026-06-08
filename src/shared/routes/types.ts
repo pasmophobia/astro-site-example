@@ -17,7 +17,7 @@ export type PathNode = {
  * ```ts
  * // assuming the paths definition is typed with as const satisfies readonly PathNode[]
  * type AllPaths = ExtractPaths<(typeof paths)[number]>;
- * // => "/" | "/dep-and-div" | "/dep-and-div/dep" | "/dep-and-div/dep/domestic" | ...
+ * // => "/" | "/platform" | "/platform/features" | "/platform/features/dashboards" | ...
  * ```
  */
 export type ExtractPaths<T> = T extends {
@@ -32,19 +32,3 @@ export type ExtractPaths<T> = T extends {
  * Union type of every `path` property extracted from the `paths` tree.
  */
 export type AllPaths = ExtractPaths<typeof paths>;
-
-export type Department =
-	| "Editing"
-	| "Planning"
-	| "Promotion"
-	| "Network"
-	| "Public"
-	| "Domestic"
-	| "Accounting"
-	| "Fair"
-	| "Grandprix"
-	| "Cheer"
-	| "Mascot"
-	| "Mystery"
-	| "Decoration"
-	| "Other";

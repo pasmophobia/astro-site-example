@@ -1,0 +1,28 @@
+---
+import Breadcrumbs from "../shared/ui/Breadcrumbs.astro";
+import FeatureLinks from "../shared/ui/FeatureLinks.astro";
+import IntegrationLinks from "../shared/ui/IntegrationLinks.astro";
+import DefaultLayout from "./DefaultLayout.astro";
+import MainContainer from "./MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import { catalog, type CatalogKey } from "../features/catalog/catalog.ts";
+
+interface Props {
+	item: CatalogKey;
+}
+
+const { item } = Astro.props;
+
+const path = catalog[item].path;
+const isFeature = path.startsWith("/platform/features");
+---
+
+<DefaultLayout path={path}>
+	<SmallHero item={item} title={catalog[item].title} />
+	<MainContainer>
+		<Breadcrumbs path={path} />
+		<slot />
+	</MainContainer>
+	<div class="h-px w-full bg-gray-200"></div>
+	{isFeature ? <FeatureLinks /> : <IntegrationLinks />}
+</DefaultLayout>

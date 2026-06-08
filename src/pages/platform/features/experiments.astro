@@ -1,0 +1,56 @@
+---
+import Heading2 from "../../../shared/ui/Heading2.astro";
+import Paragraph from "../../../shared/ui/Paragraph.astro";
+import BorderedImage from "../../../shared/ui/BorderedImage.astro";
+import Shot from "../../../assets/catalog/experiments.webp";
+import CatalogLayout from "../../../layouts/CatalogLayout.astro";
+---
+
+<CatalogLayout item="experiments">
+	<div class="py-8">
+		<Heading2>About Experiments</Heading2>
+		<Paragraph
+			>Lumen <span class="text-experiments font-bold">Experiments</span> lets you
+			run rigorous A/B tests that are wired directly to the product metrics you already
+			track. Define a hypothesis, choose the metrics that matter, and ship the variant—Lumen
+			handles the statistics so you can focus on the decision.</Paragraph
+		>
+		<Paragraph
+			>Every test reports significance and confidence intervals in real time,
+			with guardrail metrics watching for regressions before they reach your
+			entire user base. Because it plugs into your existing feature-flag
+			tooling, you can target audiences and roll out winners without rebuilding
+			your release workflow.</Paragraph
+		>
+	</div>
+	<div class="py-8">
+		<Heading2>Key capabilities</Heading2>
+		<ul class="list-disc space-y-1.5 pl-6 text-gray-600">
+			<li>
+				Built-in significance testing with p-values and confidence intervals
+				calculated automatically.
+			</li>
+			<li>
+				Guardrail metrics that flag regressions and can pause an experiment
+				before it impacts more users.
+			</li>
+			<li>
+				Tie any experiment to the product metrics and events you already track
+				in Lumen.
+			</li>
+			<li>
+				Works alongside your existing feature-flag tooling for precise audience
+				targeting and rollouts.
+			</li>
+			<li>
+				Clear result dashboards that make it easy to call a winner and graduate
+				it to a full release.
+			</li>
+		</ul>
+	</div>
+	<div class="flex justify-center py-8">
+		<div class="w-full max-w-3xl">
+			<BorderedImage image={Shot} alt="Experiments in Lumen" />
+		</div>
+	</div>
+</CatalogLayout>
