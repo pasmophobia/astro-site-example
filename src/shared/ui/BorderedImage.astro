@@ -11,10 +11,10 @@ const { image, alt } = Astro.props as Props;
 ---
 
 <div
-	class="border-primary my-auto h-min w-full overflow-hidden rounded-3xl border-5 border-solid md:h-full md:w-fit"
+	class="my-auto h-min w-full overflow-hidden rounded-xl border border-gray-200 shadow-sm md:h-full md:w-fit"
 >
 	<Image
-		class="w-full object-contain md:h-full md:w-auto"
+		class="w-full object-cover md:h-full md:w-auto"
 		src={image}
 		alt={alt}
 	/>

@@ -8,12 +8,17 @@ interface Props {
 const { href, label, comingSoon = false } = Astro.props;
 ---
 
-<div class="relative m-[10px] w-fit">
+<div class="relative m-2 w-fit">
 	<a
 		href={comingSoon ? undefined : href}
 		target="_blank"
 		rel="noopener noreferrer"
-		class="text-textgray hover:bg-primary border-primary inline-block min-w-[200px] rounded-lg border-2 bg-white px-10 py-5 text-center transition-colors hover:text-white"
+		class:list={[
+			"inline-block min-w-[200px] rounded-lg px-8 py-3.5 text-center text-sm font-semibold transition-colors",
+			comingSoon
+				? "bg-gray-200 text-gray-400"
+				: "bg-primary hover:bg-primary/90 text-white",
+		]}
 	>
 		{label}
 	</a>
@@ -21,8 +26,10 @@ const { href, label, comingSoon = false } = Astro.props;
 	<!-- Coming Soon overlay -->
 	{
 		comingSoon && (
-			<div class="border-primary absolute inset-0 flex items-center justify-center rounded-lg border-3 bg-black/50">
-				<span class="text-sm font-bold text-white">Coming Soon</span>
+			<div class="absolute inset-0 flex items-center justify-center rounded-lg bg-gray-900/55">
+				<span class="text-xs font-bold tracking-wide text-white uppercase">
+					Coming Soon
+				</span>
 			</div>
 		)
 	}

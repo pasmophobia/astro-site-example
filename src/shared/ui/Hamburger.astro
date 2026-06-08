@@ -1,42 +1,56 @@
+---
+
+---
+
 <button
 	id="menu-toggle"
-	class="bg-primary relative z-50 h-16 w-16 cursor-pointer focus:outline-none lg:hidden"
+	type="button"
+	aria-label="Toggle menu"
+	aria-expanded="false"
+	class="ham relative flex h-10 w-10 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 lg:hidden"
 >
-	<span
-		class="absolute top-4 left-3 h-0.5 w-10 origin-center bg-white transition-all duration-300"
-	></span>
-	<span
-		class="absolute top-8 left-3 h-0.5 w-7 origin-center bg-white transition-all duration-300"
-	></span>
-	<span
-		id="menu-text"
-		class="absolute bottom-3 left-0 w-full text-center text-xs leading-none font-bold tracking-wide text-white"
-		>Menu</span
-	>
+	<span class="bar bar-top"></span>
+	<span class="bar bar-mid"></span>
+	<span class="bar bar-bot"></span>
 </button>
 
+<style>
+	.bar {
+		position: absolute;
+		height: 2px;
+		width: 22px;
+		border-radius: 2px;
+		background: currentColor;
+		transition:
+			transform 0.3s ease,
+			opacity 0.3s ease;
+	}
+	.bar-top {
+		transform: translateY(-6px);
+	}
+	.bar-bot {
+		transform: translateY(6px);
+	}
+	.ham.open .bar-top {
+		transform: rotate(45deg);
+	}
+	.ham.open .bar-mid {
+		opacity: 0;
+	}
+	.ham.open .bar-bot {
+		transform: rotate(-45deg);
+	}
+</style>
+
 <script>
-	const menuToggle = document.getElementById("menu-toggle");
-	const mobileMenu = document.getElementById("mobile-menu");
-	const menuText = document.getElementById("menu-text");
-
-	if (menuToggle && mobileMenu && menuText) {
-		const lines = menuToggle.querySelectorAll("span:not(#menu-text)");
-
-		menuToggle.addEventListener("click", () => {
-			mobileMenu.classList.toggle("hidden");
-			mobileMenu.classList.toggle("flex");
-
-			// animate the lines
-			lines[0].classList.toggle("translate-y-2");
-			lines[0].classList.toggle("rotate-45");
-
-			lines[1].classList.toggle("w-7");
-			lines[1].classList.toggle("w-10");
-			lines[1].classList.toggle("-translate-y-2");
-			lines[1].classList.toggle("-rotate-45");
-
-			menuText.textContent = menuText.textContent === "Menu" ? "Close" : "Menu";
+	const btn = document.getElementById("menu-toggle");
+	const menu = document.getElementById("mobile-menu");
+	if (btn && menu) {
+		btn.addEventListener("click", () => {
+			const open = menu.classList.toggle("hidden") === false;
+			menu.classList.toggle("flex", open);
+			btn.classList.toggle("open", open);
+			btn.setAttribute("aria-expanded", String(open));
 		});
 	}
 </script>

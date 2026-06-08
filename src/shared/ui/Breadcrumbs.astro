@@ -9,30 +9,34 @@ interface Props {
 
 const { path, articleName } = Astro.props;
 const chain = getChain(path);
+const tail = chain[chain.length - 1];
 ---
 
-<div class="flex gap-2.25">
+<nav
+	class="flex flex-wrap items-center gap-1.5 text-sm text-gray-500"
+	aria-label="Breadcrumb"
+>
 	{
 		chain.slice(0, chain.length - 1).map((node) => (
 			<>
-				<a class="text-primary text-[14px] underline" href={node.path}>
+				<a class="hover:text-primary transition-colors" href={node.path}>
 					{node.label}
 				</a>
-				<span class="text-textgray text-[15px]">/</span>
+				<span class="text-gray-300">/</span>
 			</>
 		))
 	}
-	<a
-		class="text-primary text-[14px] font-medium"
-		href={chain[chain.length - 1].path}>{chain[chain.length - 1].label}</a
-	>
-
 	{
-		articleName && (
+		articleName ? (
 			<>
-				<span class="text-textgray text-[15px] font-bold">·</span>
-				<span class="text-textgray text-[14px]">{articleName}</span>
+				<a class="hover:text-primary transition-colors" href={tail.path}>
+					{tail.label}
+				</a>
+				<span class="text-gray-300">/</span>
+				<span class="font-medium text-gray-900">{articleName}</span>
 			</>
+		) : (
+			<span class="font-medium text-gray-900">{tail.label}</span>
 		)
 	}
-</div>
+</nav>

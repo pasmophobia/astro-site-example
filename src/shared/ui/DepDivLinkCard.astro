@@ -13,42 +13,29 @@ interface Props {
 const { org } = Astro.props;
 ---
 
-<div class="grid w-full grid-cols-2 lg:grid-cols-7">
+<div
+	class="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-6 py-12 sm:grid-cols-3 lg:grid-cols-4"
+>
 	{
 		org.map(({ label, color, path }, index) => (
 			<a
 				href={path}
 				class:list={[
-					"flex",
-					{
-						"col-span-2 lg:col-span-1": index === 0,
-						"col-span-1": index !== 0,
-					},
+					"group flex items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50",
+					{ "col-span-2 sm:col-span-3 lg:col-span-1": index === 0 },
 				]}
 			>
-				<div
-					class="org-item flex h-full w-full items-center justify-center p-4 text-lg"
-					style={`--color: ${color}; color: ${color}; background-color: white;`}
-				>
-					<p>{label}</p>
-					<div class="ml-2">
-						<ArrowIcon color={color} />
-					</div>
-				</div>
+				<span class="flex items-center gap-2.5">
+					<span
+						class="h-2.5 w-2.5 shrink-0 rounded-full"
+						style={`background-color: ${color};`}
+					/>
+					{label}
+				</span>
+				<span class="text-gray-300 transition-colors group-hover:text-gray-500">
+					<ArrowIcon size="1rem" />
+				</span>
 			</a>
 		))
 	}
 </div>
-
-<style>
-	.org-item {
-		--color: transparent;
-		transition:
-			background-color 0.3s,
-			color 0.3s;
-	}
-	.org-item:hover {
-		background-color: var(--color) !important;
-		color: white !important;
-	}
-</style>

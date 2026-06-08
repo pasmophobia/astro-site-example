@@ -1,4 +1,6 @@
-<h2 class="text-textgray flex items-center gap-3.75 text-[24px] font-bold">
+<h2
+	class="flex items-center gap-3 text-2xl font-semibold tracking-tight text-gray-900"
+>
 	<slot />
 </h2>
 
@@ -6,9 +8,9 @@
 	h2::before {
 		content: "";
 		display: block;
+		width: 4px;
+		height: 22px;
+		border-radius: 9999px;
 		background-color: var(--color-primary);
-		width: 6px;
-		height: 28px;
-		border-radius: 3px;
 	}
 </style>

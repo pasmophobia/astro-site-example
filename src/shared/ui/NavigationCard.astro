@@ -10,10 +10,12 @@ const { href, target } = Astro.props;
 <a
 	href={href}
 	target={target}
-	class="border-textgray hover:bg-primary hover:border-primary flex w-100 justify-between rounded-2xl border-2 px-8 py-7 transition-colors hover:text-white"
+	class="group hover:border-primary flex w-full max-w-sm items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-6 py-5 text-gray-800 shadow-sm transition-all hover:shadow-md"
 >
-	<span>
+	<span class="font-medium">
 		<slot />
 	</span>
-	<ArrowIcon size="30px" />
+	<span class="group-hover:text-primary text-gray-400 transition-colors">
+		<ArrowIcon size="1.5rem" />
+	</span>
 </a>

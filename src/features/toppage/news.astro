@@ -12,28 +12,26 @@ interface Props {
 const { news } = Astro.props;
 ---
 
-<section class="h-fit w-full">
-	<div class="relative flex items-center justify-center">
-		<hr class="bg-primary my-8 h-px w-full border-none md:h-0.5" />
-		<span
-			class="text-primary absolute mb-0.5 bg-white px-4 text-2xl tracking-widest md:text-3xl"
-			>News</span
-		>
+<section class="w-full">
+	<div class="mb-4 flex items-center gap-3">
+		<h2 class="text-lg font-semibold text-gray-900">News</h2>
+		<span class="h-px flex-1 bg-gray-200"></span>
 	</div>
-
-	{
-		news.map((item) => (
-			<a
-				href={item.url}
-				class="hover:bg-textgray-50 flex w-full items-center px-4"
-			>
-				<span class="text-primary w-20 shrink-0">{item.date}</span>
-				<span class="text-textgray shrink truncate text-nowrap">
-					{item.title}
-				</span>
-			</a>
-		))
-	}
-
-	<hr class="bg-primary mt-8 h-px w-full border-none md:h-0.5" />
+	<ul class="divide-y divide-gray-100 rounded-xl border border-gray-200">
+		{
+			news.map((item) => (
+				<li>
+					<a
+						href={item.url}
+						class="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-gray-50"
+					>
+						<span class="text-primary w-24 shrink-0 text-sm font-medium">
+							{item.date}
+						</span>
+						<span class="truncate text-sm text-gray-700">{item.title}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
 </section>

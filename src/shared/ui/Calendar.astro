@@ -45,34 +45,36 @@ import Heading3 from "./Heading3.astro";
 ---
 
 <div
-	class="flex h-fit w-full flex-col px-12 md:mr-0 md:h-[90vh] md:w-1/2 md:shrink-0 md:pr-0"
+	class="flex h-fit w-full flex-col px-6 md:mr-0 md:h-[90vh] md:w-1/2 md:shrink-0 md:pr-0 md:pl-12"
 >
 	<Heading3>Recruitment Calendar</Heading3>
 	<!-- weekday header -->
-	<div class="mb-1 grid grid-cols-7 gap-0.75">
+	<div class="mt-4 mb-1 grid grid-cols-7 gap-px">
 		{
 			DAYS.map((d) => (
-				<div class="bg-primary/70 py-1 text-center text-xs font-semibold text-white md:text-sm">
+				<div class="bg-gray-100 py-1.5 text-center text-xs font-semibold text-gray-500 md:text-sm">
 					{d}
 				</div>
 			))
 		}
 	</div>
 	<!-- date grid -->
-	<div class="grid flex-1 grid-cols-7 grid-rows-6 gap-0.75">
+	<div
+		class="grid flex-1 grid-cols-7 grid-rows-6 gap-px overflow-hidden rounded-lg border border-gray-200 bg-gray-200"
+	>
 		{
 			cells.map((cell) => {
 				const eventsForDay = eventMap.get(`${cell.month}-${cell.day}`) ?? [];
 				return (
-					<div class="bg-primary/20 flex flex-col p-1 md:p-2">
+					<div class="flex flex-col gap-1 bg-white p-1 md:p-2">
 						<span
-							class={`text-xs md:text-base ${cell.month === prevMonth ? "text-textgray/50" : "text-textgray"}`}
+							class={`text-xs md:text-sm ${cell.month === month ? "text-gray-700" : "text-gray-300"}`}
 						>
 							{cell.day === 1 ? `${cell.month}/1` : cell.day}
 						</span>
-						<div class="mt-1 flex flex-col">
+						<div class="flex flex-col gap-0.5">
 							{eventsForDay.map((label) => (
-								<span class="bg-primary rounded-full px-1 py-px text-center text-[9px] leading-tight font-semibold break-words text-white md:text-sm">
+								<span class="bg-primary rounded px-1 py-px text-center text-[9px] leading-tight font-medium break-words text-white md:text-xs">
 									{label}
 								</span>
 							))}

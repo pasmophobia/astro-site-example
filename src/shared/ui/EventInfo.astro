@@ -8,16 +8,16 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<div class="w-full">
+<div class="mb-6 w-full overflow-hidden rounded-xl border border-gray-200">
 	<!-- title -->
 	<div
-		class="bg-primary mb-2 w-full rounded-full px-8 py-2 font-bold text-white"
+		class="border-primary border-l-4 bg-gray-50 px-5 py-3 font-semibold text-gray-900"
 	>
 		{title}
 	</div>
 
 	<!-- body -->
-	<div class="border-primary mb-5 rounded-lg border p-4">
+	<div class="px-5 py-4">
 		<Paragraph><slot /></Paragraph>
 	</div>
 </div>

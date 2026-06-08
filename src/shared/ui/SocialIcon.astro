@@ -1,0 +1,38 @@
+---
+interface Props {
+	name: "x" | "instagram" | "youtube";
+	class?: string;
+}
+const { name, class: cls = "h-5 w-5" } = Astro.props;
+---
+
+{
+	name === "x" && (
+		<svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+			<path d="M18.244 2H21.5l-7.5 8.57L22.5 22h-6.9l-5.4-7.06L3.9 22H.64l8.02-9.17L1.5 2h7.07l4.88 6.45L18.244 2Zm-1.21 18h1.8L7.05 3.9H5.12L17.034 20Z" />
+		</svg>
+	)
+}
+{
+	name === "instagram" && (
+		<svg
+			class={cls}
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			aria-hidden="true"
+		>
+			<rect x="3" y="3" width="18" height="18" rx="5" />
+			<circle cx="12" cy="12" r="4" />
+			<circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+		</svg>
+	)
+}
+{
+	name === "youtube" && (
+		<svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+			<path d="M23 12s0-3.2-.41-4.74a2.51 2.51 0 0 0-1.77-1.77C19.29 5.08 12 5.08 12 5.08s-7.29 0-8.82.41a2.51 2.51 0 0 0-1.77 1.77C1 8.8 1 12 1 12s0 3.2.41 4.74a2.51 2.51 0 0 0 1.77 1.77c1.53.41 8.82.41 8.82.41s7.29 0 8.82-.41a2.51 2.51 0 0 0 1.77-1.77C23 15.2 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" />
+		</svg>
+	)
+}
