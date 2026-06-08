@@ -18,7 +18,7 @@ const { href, label, comingSoon = false } = Astro.props;
 		{label}
 	</a>
 
-	<!-- Coming Soon オーバーレイ -->
+	<!-- Coming Soon overlay -->
 	{
 		comingSoon && (
 			<div class="border-primary absolute inset-0 flex items-center justify-center rounded-lg border-3 bg-black/50">
@@ -27,4 +27,4 @@ const { href, label, comingSoon = false } = Astro.props;
 		)
 	}
 </div>
-<!-- <FormLink href="https://google.com" label="申し込みはこちら" comingSoon={true} /> -->
+<!-- <FormLink href="https://example.com" label="Sign up here" comingSoon={true} /> -->

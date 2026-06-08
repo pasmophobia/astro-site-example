@@ -9,14 +9,14 @@ const { title } = Astro.props;
 ---
 
 <div class="w-full">
-	<!-- タイトル -->
+	<!-- title -->
 	<div
 		class="bg-primary mb-2 w-full rounded-full px-8 py-2 font-bold text-white"
 	>
 		{title}
 	</div>
 
-	<!-- 本文 -->
+	<!-- body -->
 	<div class="border-primary mb-5 rounded-lg border p-4">
 		<Paragraph><slot /></Paragraph>
 	</div>

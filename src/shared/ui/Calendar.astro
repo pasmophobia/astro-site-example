@@ -1,8 +1,8 @@
 ---
 interface Event {
-	date: number; // 日付（その月の何日か）
-	month?: number; // 省略時は currentMonth
-	label: string; // イベント名
+	date: number; // day of the month
+	month?: number; // defaults to currentMonth when omitted
+	label: string; // event name
 }
 interface Props {
 	year: number;
@@ -11,13 +11,13 @@ interface Props {
 }
 const { year, month, events = [] } = Astro.props;
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-// その月の1日が何曜日か（0=日, 1=月, ...）
+// weekday of the 1st of the month (0=Sun, 1=Mon, ...)
 const firstDay = new Date(year, month - 1, 3).getDay();
-// 月曜始まりに変換（0=Mon, 6=Sun）
+// convert to Monday-first (0=Mon, 6=Sun)
 const startOffset = firstDay === 0 ? 6 : firstDay - 1;
-// その月の日数
+// number of days in the month
 const daysInMonth = new Date(year, month, 0).getDate();
-// 前月の日数
+// number of days in the previous month
 const daysInPrevMonth = new Date(year, month - 1, 0).getDate();
 const prevMonth = month === 1 ? 12 : month - 1;
 const nextMonth = month === 12 ? 1 : month + 1;
@@ -32,7 +32,7 @@ let nextDay = 1;
 while (cells.length < 42) {
 	cells.push({ day: nextDay++, month: nextMonth });
 }
-// イベントをdate -> labelのマップに
+// build a date -> label map of events
 const eventMap = new Map<string, string[]>();
 for (const e of events) {
 	const m = e.month ?? month;
@@ -58,7 +58,7 @@ import Heading3 from "./Heading3.astro";
 			))
 		}
 	</div>
-	<!-- 日付グリッド -->
+	<!-- date grid -->
 	<div class="grid flex-1 grid-cols-7 grid-rows-6 gap-0.75">
 		{
 			cells.map((cell) => {

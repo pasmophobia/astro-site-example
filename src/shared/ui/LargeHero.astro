@@ -5,62 +5,45 @@ import slide2 from "../../assets/HeroSlides/hero2.png";
 import slide3 from "../../assets/HeroSlides/hero3.png";
 ---
 
-<section
-	class="border-t-primary border-b-primary relative h-[91.4vh] w-full overflow-hidden border-t-[1vw] border-b-[1vw]"
->
-	<div
-		class="border-t-primary absolute top-0 left-0 z-10 h-0 w-0 border-t-[17vw] border-r-[24vw] border-r-transparent"
-	>
+<section class="relative h-[70vh] min-h-[420px] w-full overflow-hidden">
+	<!-- slides -->
+	<div class="absolute inset-0" style="opacity:0;animation:fade 15s infinite;">
+		<Image src={slide1} alt="" class="h-full w-full object-cover" />
 	</div>
 	<div
-		class="border-b-primary absolute right-0 bottom-0 z-10 h-0 w-0 border-b-[17vw] border-l-[24vw] border-l-transparent"
+		class="absolute inset-0"
+		style="opacity:0;animation:fade 15s infinite;animation-delay:5s;"
 	>
+		<Image src={slide2} alt="" class="h-full w-full object-cover" />
 	</div>
-	<div class="absolute top-[40%] left-[8vw] flex text-[18px] md:text-5xl">
-		<div class="z-11 leading-10 tracking-widest md:leading-25">
-			<span class="text-textgray bg-white">#Building the </span><span
-				class="text-primary bg-white">Launch</span
-			><br />
-			<span class="text-textgray bg-white">#Reaching the </span><span
-				class="text-primary bg-white">Stars</span
-			>
-		</div>
+	<div
+		class="absolute inset-0"
+		style="opacity:0;animation:fade 15s infinite;animation-delay:10s;"
+	>
+		<Image src={slide3} alt="" class="h-full w-full object-cover" />
 	</div>
 
+	<!-- scrim -->
+	<div class="absolute inset-0 bg-black/45"></div>
+
+	<!-- content -->
 	<div
-		class="absolute right-0 h-full"
-		style=" opacity: 0;
-                animation: fade 15s infinite;"
+		class="relative mx-auto flex h-full max-w-5xl flex-col items-start justify-center gap-6 px-6 sm:px-12"
 	>
-		<Image
-			src={slide1}
-			alt="slideimage_1"
-			class="w-[100%] md:w-[80vw] md:rounded-l-3xl"
-		/>
-	</div>
-	<div
-		class="absolute right-0 h-full"
-		style=" opacity: 0;
-                animation: fade 15s infinite;
-                animation-delay: 5s;"
-	>
-		<Image
-			src={slide2}
-			alt="slideimage_2"
-			class="w-[100%] md:w-[80vw] md:rounded-l-3xl"
-		/>
-	</div>
-	<div
-		class="absolute right-0 h-full"
-		style=" opacity: 0;
-                animation: fade 15s infinite;
-                animation-delay: 10s;"
-	>
-		<Image
-			src={slide3}
-			alt="slideimage_3"
-			class="w-[100%] md:w-[80vw] md:rounded-l-3xl"
-		/>
+		<h1
+			class="max-w-2xl text-3xl leading-tight font-bold text-white md:text-5xl"
+		>
+			Orbit Space Academy
+		</h1>
+		<p class="max-w-xl text-base text-white/90 md:text-xl">
+			Join the student crew building Launch Day. Now recruiting cadets for 2026.
+		</p>
+		<a
+			href="/join"
+			class="bg-primary hover:bg-primary/90 rounded-lg px-6 py-3 text-base font-semibold text-white transition-colors md:text-lg"
+		>
+			Become a cadet
+		</a>
 	</div>
 </section>
 
