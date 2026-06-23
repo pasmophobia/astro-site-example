@@ -1,0 +1,114 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import Heading2 from "../shared/ui/Heading2.astro";
+import Paragraph from "../shared/ui/Paragraph.astro";
+import FaqBox from "../shared/ui/FaqBox.astro";
+import NavigationCard from "../shared/ui/NavigationCard.astro";
+
+const perks = [
+	{
+		title: "Remote-first",
+		body: "Work from wherever you do your best thinking. We've been distributed across 14 countries since day one, with quarterly on-sites to reconnect.",
+	},
+	{
+		title: "Ownership from day one",
+		body: "Small teams, real autonomy. You'll ship to production in your first week and own meaningful surface area, not tickets handed down a chain.",
+	},
+	{
+		title: "Meaningful equity",
+		body: "Every full-time employee gets equity with a transparent vesting schedule. When Lumen grows, everyone who built it shares in the upside.",
+	},
+	{
+		title: "Time to recharge",
+		body: "Unlimited PTO with a four-week minimum we actually enforce, plus a company-wide week off each winter so nobody comes back to a backlog.",
+	},
+	{
+		title: "Learning budget",
+		body: "An annual stipend for courses, books and conferences — and dedicated Friday afternoons to use it without guilt.",
+	},
+	{
+		title: "Health & home office",
+		body: "Comprehensive medical, dental and vision coverage, plus a one-time budget to set up a workspace that fits how you work.",
+	},
+];
+
+const roles = [
+	{
+		title: "Senior Frontend Engineer",
+		team: "Product · Remote (Americas / EU)",
+	},
+	{
+		title: "Data Platform Engineer",
+		team: "Infrastructure · Remote (EU)",
+	},
+	{
+		title: "Product Designer",
+		team: "Design · Remote (Global)",
+	},
+	{
+		title: "Developer Advocate",
+		team: "Growth · Remote (Americas)",
+	},
+	{
+		title: "Customer Success Manager",
+		team: "Revenue · San Francisco, CA",
+	},
+	{
+		title: "Engineering Manager, Dashboards",
+		team: "Product · Remote (Americas / EU)",
+	},
+];
+---
+
+<DefaultLayout path="/careers">
+	<SmallHero title="Careers at Lumen" item="other" />
+	<MainContainer>
+		<Paragraph>
+			We're building product analytics that teams of every size can actually
+			use. That means hard problems across data, design and scale — and a small,
+			senior team that cares as much about how we work as what we ship. If that
+			sounds like your kind of place, we'd love to meet you.
+		</Paragraph>
+
+		<Heading2>Why Lumen</Heading2>
+		<div class="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+			{perks.map((p) => <FaqBox title={p.title}>{p.body}</FaqBox>)}
+		</div>
+
+		<Heading2>Open roles</Heading2>
+		<Paragraph>
+			Don't see an exact fit? We're always glad to hear from thoughtful people —
+			reach out and tell us what you'd want to work on.
+		</Paragraph>
+		<div class="flex flex-wrap gap-6">
+			{
+				roles.map((r) => (
+					<NavigationCard href="https://example.com/careers/apply">
+						<span class="block">{r.title}</span>
+						<span class="mt-1 block text-sm font-normal text-gray-500">
+							{r.team}
+						</span>
+					</NavigationCard>
+				))
+			}
+		</div>
+
+		<Heading2>How we hire</Heading2>
+		<Paragraph>
+			Our process is short and respectful of your time: a first conversation, a
+			practical exercise rooted in real work (never a take-home marathon), and a
+			day of meeting the team. We share feedback at every step and aim to make a
+			decision within two weeks of your first call.
+		</Paragraph>
+		<div class="flex flex-wrap gap-8">
+			<NavigationCard target="_blank" href="https://example.com/careers">
+				See all openings
+			</NavigationCard>
+			<NavigationCard href="https://example.com/careers/general">
+				Introduce yourself
+			</NavigationCard>
+		</div>
+	</MainContainer>
+</DefaultLayout>
