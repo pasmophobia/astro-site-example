@@ -87,6 +87,10 @@ export const paths = {
 			path: "/pricing",
 		},
 		{
+			label: "Careers",
+			path: "/careers",
+		},
+		{
 			label: "Contact",
 			path: "/contact",
 		},

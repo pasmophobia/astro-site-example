@@ -1,0 +1,133 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import Paragraph from "../shared/ui/Paragraph.astro";
+import Heading2 from "../shared/ui/Heading2.astro";
+import Heading3 from "../shared/ui/Heading3.astro";
+import NavigationCard from "../shared/ui/NavigationCard.astro";
+
+const openings = [
+	{
+		title: "Senior Frontend Engineer",
+		team: "Engineering",
+		location: "Remote (US / EU)",
+		type: "Full-time",
+		summary:
+			"Build the dashboards, funnels and segment editors that thousands of teams rely on every day.",
+	},
+	{
+		title: "Data Infrastructure Engineer",
+		team: "Engineering",
+		location: "San Francisco, CA",
+		type: "Full-time",
+		summary:
+			"Scale the ingestion and query pipeline that processes billions of events without dropping a beat.",
+	},
+	{
+		title: "Product Designer",
+		team: "Design",
+		location: "Remote (US / EU)",
+		type: "Full-time",
+		summary:
+			"Shape clear, calm interfaces that turn raw event data into answers anyone can act on.",
+	},
+	{
+		title: "Customer Success Manager",
+		team: "Customer Success",
+		location: "Remote (EU)",
+		type: "Full-time",
+		summary:
+			"Partner with growing teams to help them get value from Lumen from their very first events.",
+	},
+	{
+		title: "Developer Advocate",
+		team: "Marketing",
+		location: "Remote (US)",
+		type: "Full-time",
+		summary:
+			"Write docs, demos and talks that help developers instrument their products with confidence.",
+	},
+];
+
+const benefits = [
+	{
+		title: "Remote-first",
+		body: "Work from wherever you do your best thinking, with quarterly team gatherings.",
+	},
+	{
+		title: "Ownership",
+		body: "Meaningful equity and the autonomy to ship work you're proud of.",
+	},
+	{
+		title: "Time to recharge",
+		body: "Generous paid time off and a company-wide week of rest each year.",
+	},
+	{
+		title: "Learning budget",
+		body: "An annual stipend for books, courses and conferences that grow your craft.",
+	},
+];
+---
+
+<DefaultLayout path="/careers">
+	<SmallHero title="Careers" item="other" />
+	<MainContainer>
+		<Heading2>Build analytics teams can trust</Heading2>
+		<Paragraph>
+			Lumen is a small, remote-first team on a mission to turn raw product
+			events into answers everyone can act on. We value clear thinking, kind
+			feedback and shipping work we're proud of. If that sounds like you, we'd
+			love to talk.
+		</Paragraph>
+
+		<Heading2>Why Lumen</Heading2>
+		<div class="grid grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-2">
+			{
+				benefits.map((b) => (
+					<div>
+						<Heading3>{b.title}</Heading3>
+						<Paragraph>{b.body}</Paragraph>
+					</div>
+				))
+			}
+		</div>
+
+		<Heading2>Open positions</Heading2>
+		<div class="flex flex-col gap-5">
+			{
+				openings.map((job) => (
+					<div class="rounded-xl border border-gray-200 bg-white px-6 py-5 shadow-sm">
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-lg font-semibold text-gray-900">{job.title}</h3>
+							<span class="text-textgray text-sm font-medium">{job.team}</span>
+						</div>
+						<p class="mt-2 text-gray-600">{job.summary}</p>
+						<div class="mt-4 flex flex-wrap gap-2 text-xs text-gray-500">
+							<span class="bg-secondary/40 rounded-full px-3 py-1">
+								{job.location}
+							</span>
+							<span class="bg-secondary/40 rounded-full px-3 py-1">
+								{job.type}
+							</span>
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<Heading2>Don't see your role?</Heading2>
+		<Paragraph>
+			We're always glad to meet thoughtful people. Tell us how you'd like to
+			contribute and we'll get back to you.
+			<div class="flex flex-wrap gap-8">
+				<NavigationCard target="_blank" href="https://example.com/careers">
+					View all openings
+				</NavigationCard>
+				<NavigationCard href="mailto:careers@example.com">
+					Email us a note
+				</NavigationCard>
+			</div>
+		</Paragraph>
+	</MainContainer>
+</DefaultLayout>
