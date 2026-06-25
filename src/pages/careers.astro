@@ -1,0 +1,137 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import MainContainer from "../layouts/MainContainer.astro";
+import SmallHero from "../shared/ui/SmallHero.astro";
+import Paragraph from "../shared/ui/Paragraph.astro";
+import Heading2 from "../shared/ui/Heading2.astro";
+import Heading3 from "../shared/ui/Heading3.astro";
+import NavigationCard from "../shared/ui/NavigationCard.astro";
+
+const openings = [
+	{
+		title: "Senior Backend Engineer",
+		team: "Engineering",
+		location: "Remote (US / EU)",
+		type: "Full-time",
+		summary:
+			"Design and scale the event ingestion pipeline that powers real-time analytics for thousands of teams.",
+	},
+	{
+		title: "Product Designer",
+		team: "Design",
+		location: "San Francisco, CA",
+		type: "Full-time",
+		summary:
+			"Shape how customers explore funnels, segments and retention through clear, fast and accessible interfaces.",
+	},
+	{
+		title: "Developer Advocate",
+		team: "Developer Relations",
+		location: "Remote (Global)",
+		type: "Full-time",
+		summary:
+			"Build SDK examples, write technical guides and help developers get their first events flowing within an afternoon.",
+	},
+	{
+		title: "Customer Success Manager",
+		team: "Customer Success",
+		location: "Remote (US)",
+		type: "Full-time",
+		summary:
+			"Partner with growing teams to onboard, expand and get measurable value from their analytics.",
+	},
+	{
+		title: "Data Engineer (Internship)",
+		team: "Engineering",
+		location: "Remote (EU)",
+		type: "Internship",
+		summary:
+			"Work alongside our platform team on warehouse sync, BigQuery and Snowflake integrations.",
+	},
+];
+
+const benefits = [
+	{
+		title: "Remote-first",
+		body: "Work from where you do your best work, with flexible hours across US and EU time zones.",
+	},
+	{
+		title: "Learning budget",
+		body: "An annual stipend for courses, books and conferences to keep growing your craft.",
+	},
+	{
+		title: "Health & time off",
+		body: "Comprehensive health coverage and a generous, genuinely-used paid time-off policy.",
+	},
+	{
+		title: "Meaningful equity",
+		body: "Every team member shares in the company's success with a competitive equity package.",
+	},
+];
+---
+
+<DefaultLayout path="/careers">
+	<SmallHero title="Careers" item="other" />
+	<MainContainer>
+		<Heading2>Build analytics teams can act on</Heading2>
+		<Paragraph>
+			We're a small, remote-first team building product analytics that turns raw
+			events into answers your whole team can use. We care about clarity, speed
+			and the people we serve — and we're looking for more curious builders to
+			join us.
+		</Paragraph>
+
+		<Heading2>Open positions</Heading2>
+		<div class="flex flex-col gap-4">
+			{
+				openings.map((job) => (
+					<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<Heading3>{job.title}</Heading3>
+							<span class="text-sm text-gray-500">{job.type}</span>
+						</div>
+						<p class="mt-1 text-sm text-gray-500">
+							{job.team} · {job.location}
+						</p>
+						<p class="mt-3 text-base leading-relaxed text-gray-600">
+							{job.summary}
+						</p>
+						<div class="mt-4">
+							<a
+								href="mailto:careers@example.com"
+								class="text-primary text-sm font-medium hover:underline"
+							>
+								Apply for this role →
+							</a>
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<Heading2>Why Lumen</Heading2>
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+			{
+				benefits.map((benefit) => (
+					<div>
+						<Heading3>{benefit.title}</Heading3>
+						<p class="mt-1 text-base leading-relaxed text-gray-600">
+							{benefit.body}
+						</p>
+					</div>
+				))
+			}
+		</div>
+
+		<Heading2>Don't see your role?</Heading2>
+		<Paragraph>
+			We're always glad to hear from thoughtful people. Tell us how you'd like
+			to contribute and we'll get back to you.
+			<div class="mt-4 flex flex-wrap gap-8">
+				<NavigationCard href="mailto:careers@example.com">
+					Send us an introduction
+				</NavigationCard>
+			</div>
+		</Paragraph>
+	</MainContainer>
+</DefaultLayout>
