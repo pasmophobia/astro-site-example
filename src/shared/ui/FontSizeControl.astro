@@ -1,0 +1,76 @@
+---
+
+---
+
+<div
+	class="font-size-control flex items-center gap-0.5 rounded-md border border-gray-200 p-0.5"
+	role="group"
+	aria-label="文字サイズ"
+>
+	<button
+		type="button"
+		data-font-size="small"
+		aria-label="文字サイズを小さく"
+		class="font-size-btn flex h-7 w-7 items-center justify-center rounded text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-100"
+	>
+		A
+	</button>
+	<button
+		type="button"
+		data-font-size="medium"
+		aria-label="文字サイズを標準に"
+		class="font-size-btn flex h-7 w-7 items-center justify-center rounded text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100"
+	>
+		A
+	</button>
+	<button
+		type="button"
+		data-font-size="large"
+		aria-label="文字サイズを大きく"
+		class="font-size-btn flex h-7 w-7 items-center justify-center rounded text-base font-semibold text-gray-600 transition-colors hover:bg-gray-100"
+	>
+		A
+	</button>
+</div>
+
+<style>
+	.font-size-btn[aria-pressed="true"] {
+		background: var(--color-primary);
+		color: #fff;
+	}
+	.font-size-btn[aria-pressed="true"]:hover {
+		background: var(--color-primary);
+	}
+</style>
+
+<script>
+	const SIZES: Record<string, string> = {
+		small: "87.5%",
+		medium: "100%",
+		large: "112.5%",
+	};
+	const STORAGE_KEY = "font-size";
+
+	function apply(size: string) {
+		const value = SIZES[size] ?? SIZES.medium;
+		document.documentElement.style.fontSize = value;
+		document
+			.querySelectorAll<HTMLButtonElement>(".font-size-btn")
+			.forEach((btn) => {
+				btn.setAttribute("aria-pressed", String(btn.dataset.fontSize === size));
+			});
+	}
+
+	const saved = localStorage.getItem(STORAGE_KEY) ?? "medium";
+	apply(saved);
+
+	document
+		.querySelectorAll<HTMLButtonElement>(".font-size-btn")
+		.forEach((btn) => {
+			btn.addEventListener("click", () => {
+				const size = btn.dataset.fontSize ?? "medium";
+				localStorage.setItem(STORAGE_KEY, size);
+				apply(size);
+			});
+		});
+</script>
