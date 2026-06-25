@@ -1,0 +1,35 @@
+---
+
+---
+
+<button
+	type="button"
+	aria-label="Toggle large text"
+	aria-pressed="false"
+	class="text-size-toggle flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+>
+	<span class="text-base leading-none">A</span>
+	<span class="text-xs leading-none">A</span>
+</button>
+
+<script>
+	const STORAGE_KEY = "lumen-text-2x";
+	const buttons =
+		document.querySelectorAll<HTMLButtonElement>(".text-size-toggle");
+
+	const sync = (on: boolean) => {
+		document.documentElement.classList.toggle("text-2x", on);
+		buttons.forEach((b) => b.setAttribute("aria-pressed", String(on)));
+	};
+
+	// Reflect the persisted preference (applied pre-paint in the head).
+	sync(localStorage.getItem(STORAGE_KEY) === "1");
+
+	buttons.forEach((btn) =>
+		btn.addEventListener("click", () => {
+			const on = !document.documentElement.classList.contains("text-2x");
+			localStorage.setItem(STORAGE_KEY, on ? "1" : "0");
+			sync(on);
+		}),
+	);
+</script>
