@@ -1,0 +1,77 @@
+---
+
+---
+
+<div
+	class="flex items-center gap-1 rounded-md border border-gray-200 p-0.5"
+	role="group"
+	aria-label="Text size"
+>
+	<button
+		type="button"
+		data-font-step="-1"
+		aria-label="Decrease text size"
+		class="flex h-7 w-7 items-center justify-center rounded text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-40"
+	>
+		A<span class="text-[0.5rem]">−</span>
+	</button>
+	<button
+		type="button"
+		data-font-step="reset"
+		aria-label="Reset text size"
+		class="flex h-7 w-7 items-center justify-center rounded text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+	>
+		A
+	</button>
+	<button
+		type="button"
+		data-font-step="1"
+		aria-label="Increase text size"
+		class="flex h-7 w-7 items-center justify-center rounded text-base font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-40"
+	>
+		A<span class="text-[0.6rem]">+</span>
+	</button>
+</div>
+
+<script>
+	const SIZES = [14, 15, 16, 18, 20];
+	const DEFAULT = 2; // index of 16px
+	const KEY = "lumen-font-size";
+
+	function clampIndex(i: number) {
+		return Math.max(0, Math.min(SIZES.length - 1, i));
+	}
+
+	function currentIndex() {
+		const stored = Number(localStorage.getItem(KEY));
+		return Number.isInteger(stored) ? clampIndex(stored) : DEFAULT;
+	}
+
+	function apply(index: number) {
+		document.documentElement.style.fontSize = `${SIZES[index]}px`;
+		localStorage.setItem(KEY, String(index));
+		for (const btn of document.querySelectorAll<HTMLButtonElement>(
+			"[data-font-step='-1']",
+		)) {
+			btn.disabled = index <= 0;
+		}
+		for (const btn of document.querySelectorAll<HTMLButtonElement>(
+			"[data-font-step='1']",
+		)) {
+			btn.disabled = index >= SIZES.length - 1;
+		}
+	}
+
+	for (const btn of document.querySelectorAll<HTMLButtonElement>(
+		"[data-font-step]",
+	)) {
+		btn.addEventListener("click", () => {
+			const step = btn.dataset.fontStep;
+			const next =
+				step === "reset" ? DEFAULT : clampIndex(currentIndex() + Number(step));
+			apply(next);
+		});
+	}
+
+	apply(currentIndex());
+</script>
