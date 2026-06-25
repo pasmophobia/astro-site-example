@@ -7,5 +7,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
+		server: {
+			allowedHosts: [".anypages.ai"], // 先頭の "." で *.anypages.ai を許可
+		},
 	},
 });
