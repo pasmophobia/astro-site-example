@@ -1,25 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-	--color-textgray: #1f2937;
-	--color-primary: #4f46e5;
-	--color-secondary: #e0e7ff;
+	/* Cool monochrome palette — everything lives in the cool blue-gray
+	   (slate) hue family. The neutral "gray" scale is remapped to slate so
+	   the whole site reads as a single cool tone. */
+	--color-textgray: #1e293b;
+	--color-primary: #334155;
+	--color-secondary: #e2e8f0;
 	--font-sans: "Inter";
 
-	/* feature accents */
-	--color-dashboards: #6366f1;
-	--color-funnels: #0ea5e9;
-	--color-retention: #10b981;
-	--color-segments: #f59e0b;
-	--color-alerts: #ef4444;
-	--color-experiments: #8b5cf6;
-	--color-governance: #14b8a6;
+	/* Remap the neutral gray scale to Tailwind's cool slate values */
+	--color-gray-50: #f8fafc;
+	--color-gray-100: #f1f5f9;
+	--color-gray-200: #e2e8f0;
+	--color-gray-300: #cbd5e1;
+	--color-gray-400: #94a3b8;
+	--color-gray-500: #64748b;
+	--color-gray-600: #475569;
+	--color-gray-700: #334155;
+	--color-gray-800: #1e293b;
+	--color-gray-900: #0f172a;
 
-	/* integration accents */
-	--color-slack: #e11d48;
+	/* feature accents — cool monochrome shades */
+	--color-dashboards: #0f172a;
+	--color-funnels: #1e293b;
+	--color-retention: #334155;
+	--color-segments: #475569;
+	--color-alerts: #1e2a3a;
+	--color-experiments: #3b4a5e;
+	--color-governance: #52606e;
+
+	/* integration accents — cool monochrome shades */
+	--color-slack: #0f172a;
 	--color-github: #334155;
-	--color-snowflake: #0284c7;
-	--color-salesforce: #2563eb;
-	--color-webhooks: #d946ef;
-	--color-bigquery: #ea580c;
+	--color-snowflake: #475569;
+	--color-salesforce: #1e293b;
+	--color-webhooks: #5b6878;
+	--color-bigquery: #404e60;
 }
