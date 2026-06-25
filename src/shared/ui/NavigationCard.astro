@@ -3,13 +3,18 @@ import ArrowIcon from "./ArrowIcon.astro";
 interface Props {
 	href: string;
 	target?: astroHTML.JSX.HTMLAttributeAnchorTarget | null;
+	rel?: string | null;
 }
 const { href, target } = Astro.props;
+// Guard against reverse tabnabbing for links that open a new tab.
+const rel =
+	Astro.props.rel ?? (target === "_blank" ? "noopener noreferrer" : undefined);
 ---
 
 <a
 	href={href}
 	target={target}
+	rel={rel}
 	class="group hover:border-primary flex w-full max-w-sm items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-6 py-5 text-gray-800 shadow-sm transition-all hover:shadow-md"
 >
 	<span class="font-medium">
