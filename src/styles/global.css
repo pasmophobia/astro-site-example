@@ -6,6 +6,21 @@
 	--color-secondary: #e0e7ff;
 	--font-sans: "Inter";
 
+	/* Font sizes doubled (2× Tailwind defaults) */
+	--text-xs: 1.5rem;
+	--text-sm: 1.75rem;
+	--text-base: 2rem;
+	--text-lg: 2.25rem;
+	--text-xl: 2.5rem;
+	--text-2xl: 3rem;
+	--text-3xl: 3.75rem;
+	--text-4xl: 4.5rem;
+	--text-5xl: 6rem;
+	--text-6xl: 7.5rem;
+	--text-7xl: 9rem;
+	--text-8xl: 12rem;
+	--text-9xl: 16rem;
+
 	/* feature accents */
 	--color-dashboards: #6366f1;
 	--color-funnels: #0ea5e9;
@@ -22,4 +37,9 @@
 	--color-salesforce: #2563eb;
 	--color-webhooks: #d946ef;
 	--color-bigquery: #ea580c;
+}
+
+/* Default text doubled too, so untyped copy matches text-base (2×) */
+body {
+	font-size: var(--text-base);
 }
