@@ -14,7 +14,7 @@ const { path } = Astro.props;
 ---
 
 <header
-	class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur"
+	class="sticky top-0 z-50 w-full border-b border-gray-800 bg-black/90 backdrop-blur"
 >
 	<div
 		class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
@@ -22,7 +22,7 @@ const { path } = Astro.props;
 		<!-- Brand -->
 		<a class="flex items-center gap-2.5" href={paths.path}>
 			<Logo class="text-primary h-8 w-8" />
-			<span class="text-lg leading-tight font-semibold text-gray-900">
+			<span class="text-lg leading-tight font-semibold text-white">
 				Lumen
 			</span>
 		</a>
@@ -35,25 +35,25 @@ const { path } = Astro.props;
 					return (
 						<a
 							href={p.path}
-							class={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${isSelected ? "bg-primary text-white" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"}`}
+							class={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${isSelected ? "bg-primary text-white" : "text-gray-300 hover:bg-gray-800 hover:text-white"}`}
 						>
 							{p.label}
 						</a>
 					);
 				})
 			}
-			<div class="ml-2 flex items-center gap-3 border-l border-gray-200 pl-3">
+			<div class="ml-2 flex items-center gap-3 border-l border-gray-800 pl-3">
 				<a
 					href="https://x.com"
 					aria-label="X"
-					class="text-gray-500 transition-colors hover:text-gray-900"
+					class="text-gray-400 transition-colors hover:text-white"
 				>
 					<SocialIcon name="x" class="h-4.5 w-4.5" />
 				</a>
 				<a
 					href="https://instagram.com"
 					aria-label="Instagram"
-					class="text-gray-500 transition-colors hover:text-gray-900"
+					class="text-gray-400 transition-colors hover:text-white"
 				>
 					<SocialIcon name="instagram" class="h-4.5 w-4.5" />
 				</a>
@@ -67,7 +67,7 @@ const { path } = Astro.props;
 	<!-- Mobile menu -->
 	<div
 		id="mobile-menu"
-		class="hidden flex-col border-t border-gray-200 bg-white lg:hidden"
+		class="hidden flex-col border-t border-gray-800 bg-black lg:hidden"
 	>
 		<nav class="flex flex-col px-4 py-2">
 			{
@@ -76,7 +76,7 @@ const { path } = Astro.props;
 					return (
 						<a
 							href={p.path}
-							class={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${isSelected ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100"}`}
+							class={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${isSelected ? "bg-primary text-white" : "text-gray-300 hover:bg-gray-800 hover:text-white"}`}
 						>
 							{p.label}
 						</a>
@@ -84,14 +84,14 @@ const { path } = Astro.props;
 				})
 			}
 		</nav>
-		<div class="flex items-center gap-5 border-t border-gray-200 px-7 py-4">
-			<a href="https://x.com" aria-label="X" class="text-gray-500">
+		<div class="flex items-center gap-5 border-t border-gray-800 px-7 py-4">
+			<a href="https://x.com" aria-label="X" class="text-gray-400">
 				<SocialIcon name="x" />
 			</a>
 			<a
 				href="https://instagram.com"
 				aria-label="Instagram"
-				class="text-gray-500"
+				class="text-gray-400"
 			>
 				<SocialIcon name="instagram" />
 			</a>
