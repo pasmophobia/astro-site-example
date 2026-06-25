@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Accessibility: doubled text size, toggled from the header button.
+   Tailwind sizing/spacing is rem-based, so scaling the root font size
+   enlarges text proportionally across the whole site. */
+html.text-2x {
+	font-size: 200%;
+}
+
 @theme {
 	--color-textgray: #1f2937;
 	--color-primary: #4f46e5;
