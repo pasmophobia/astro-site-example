@@ -2,24 +2,30 @@
 
 @theme {
 	--color-textgray: #1f2937;
-	--color-primary: #4f46e5;
-	--color-secondary: #e0e7ff;
+	--color-primary: #111827;
+	--color-secondary: #e5e7eb;
 	--font-sans: "Inter";
 
 	/* feature accents */
-	--color-dashboards: #6366f1;
-	--color-funnels: #0ea5e9;
-	--color-retention: #10b981;
-	--color-segments: #f59e0b;
-	--color-alerts: #ef4444;
-	--color-experiments: #8b5cf6;
-	--color-governance: #14b8a6;
+	--color-dashboards: #4b5563;
+	--color-funnels: #4b5563;
+	--color-retention: #4b5563;
+	--color-segments: #4b5563;
+	--color-alerts: #4b5563;
+	--color-experiments: #4b5563;
+	--color-governance: #4b5563;
 
 	/* integration accents */
-	--color-slack: #e11d48;
-	--color-github: #334155;
-	--color-snowflake: #0284c7;
-	--color-salesforce: #2563eb;
-	--color-webhooks: #d946ef;
-	--color-bigquery: #ea580c;
+	--color-slack: #4b5563;
+	--color-github: #4b5563;
+	--color-snowflake: #4b5563;
+	--color-salesforce: #4b5563;
+	--color-webhooks: #4b5563;
+	--color-bigquery: #4b5563;
+}
+
+@layer base {
+	img {
+		filter: grayscale(100%);
+	}
 }

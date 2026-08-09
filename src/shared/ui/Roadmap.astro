@@ -19,13 +19,13 @@ interface Props {
 const { groups } = Astro.props;
 
 const badge: Record<Status, string> = {
-	shipped: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-	"in-progress": "bg-amber-50 text-amber-700 ring-amber-200",
+	shipped: "bg-gray-100 text-gray-800 ring-gray-300",
+	"in-progress": "bg-gray-50 text-gray-600 ring-gray-200",
 	planned: "bg-gray-100 text-gray-500 ring-gray-200",
 };
 const dot: Record<Status, string> = {
-	shipped: "bg-emerald-500",
-	"in-progress": "bg-amber-500",
+	shipped: "bg-gray-800",
+	"in-progress": "bg-gray-500",
 	planned: "bg-gray-300",
 };
 const label: Record<Status, string> = {
